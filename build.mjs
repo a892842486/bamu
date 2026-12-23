@@ -1,4 +1,5 @@
 // 產生整個網站到 dist/。不需要安裝任何套件：node build.mjs
+import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 
 const site = {
@@ -223,8 +224,10 @@ mkdirSync('dist/reading', { recursive: true })
 cpSync('static', 'dist', { recursive: true })
 cpSync(dir + 'images', 'dist/reading/images', { recursive: true })
 for (const f of ['style.css', 'site.js', 'sound.js', 'hero.js', 'reading.js']) cpSync('src/' + f, 'dist/' + f)
-writeFileSync('dist/index.html', home)
-writeFileSync('dist/reading.html', list)
 writeFileSync('dist/reading-index.js', 'window.NOTES=' + JSON.stringify(notes.map(n => n.body.replace(/\s+/g, ' ').toLowerCase())).replace(/</g, '\\u003c'))
-notes.forEach((n, i) => writeFileSync(`dist/reading/${n.slug}.html`, note(n, i)))
+// 在 css 和 js 的網址加上內容代碼，檔案一改網址就變，瀏覽器不會拿到舊檔
+const stamp = html => html.replace(/(?<=(?:src|href)="(?:\.\.\/)?)([\w-]+\.(?:js|css))(?=")/g, f => f + '?v=' + createHash('sha256').update(readFileSync('dist/' + f)).digest('hex').slice(0, 8))
+writeFileSync('dist/index.html', stamp(home))
+writeFileSync('dist/reading.html', stamp(list))
+notes.forEach((n, i) => writeFileSync(`dist/reading/${n.slug}.html`, stamp(note(n, i))))
 console.log(`完成：首頁、閱讀頁、${notes.length} 篇筆記 → dist/`)
