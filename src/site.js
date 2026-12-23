@@ -6,9 +6,9 @@
     try { localStorage.setItem('theme', root.dataset.theme) } catch {}
   })
 
-  // 右下角的置頂按鈕：往下捲超過一個畫面才出現，免得擋住第一件作品
+  // 右下角的置頂按鈕：往下捲約三分之一個畫面就出現
   const top = document.getElementById('totop')
-  const reach = () => { top.parentElement.hidden = scrollY < innerHeight * .6; top.hidden = scrollY < innerHeight * 1.2 }
+  const reach = () => { top.parentElement.hidden = scrollY < innerHeight * .35 }
   addEventListener('scroll', reach, { passive: true }); reach()
   top.addEventListener('click', () => scrollTo({ top: 0 }))
 

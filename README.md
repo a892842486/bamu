@@ -44,5 +44,6 @@ npx serve dist
 | --- | --- |
 | `build.mjs` | 產生網頁的程式，姓名、Email、連結也在最上面 |
 | `src/hero.js` | 首頁的像素動畫 |
+| `src/edges.js` | 區塊交界的像素風景，小兔跟著捲動走 |
 | `src/style.css` | 顏色與版面 |
 | `content/` | 作品與筆記 |

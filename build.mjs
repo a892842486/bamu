@@ -154,6 +154,7 @@ const home = page({
   <div class="tools"><button class="music" data-text="1" type="button">音樂 關</button><button id="fx" type="button">音效 開</button><button id="replay" type="button">停止動畫</button></div>
 </section>
 
+<div class="edge soil" data-scene="soil" aria-hidden="true"></div>
 <section class="wrap" id="works">
   <div class="head"><h2>作品</h2><p class="turn" hidden><button id="prev" type="button" aria-label="上一件作品">${icon.left}</button><span id="nth" role="status"></span><button id="next" type="button" aria-label="下一件作品">${icon.right}</button></p></div>
   <div class="pick" role="group" aria-label="選擇作品" hidden>${all.map(tab).join('\n')}</div>
@@ -161,6 +162,7 @@ const home = page({
   <dialog id="big" aria-labelledby="bigname"><div class="bar"><b id="bigname"></b><button id="bigclose" type="button">關閉</button></div><video controls muted loop playsinline preload="none"></video></dialog>
 </section>
 
+<div class="edge" data-scene="trip" aria-hidden="true"></div>
 <section class="band" id="path">
   <div class="wrap">
     <h2>從手寫 Rails 到用 AI 開發</h2>
@@ -169,6 +171,7 @@ const home = page({
   </div>
 </section>
 
+<div class="edge" data-scene="garden" aria-hidden="true"></div>
 <section class="wrap about" id="about">
   <div class="hi"><img class="lite" src="img/hi.webp" alt="插畫：坐在筆電前揮手打招呼的人" width="760" height="633" loading="lazy"><img class="dark" src="img/hi-dark.webp" alt="插畫：坐在筆電前揮手打招呼的人" width="760" height="633" loading="lazy"></div>
   <div>
@@ -184,13 +187,15 @@ const home = page({
   </div>
 </section>
 
+<div class="edge" data-scene="books" aria-hidden="true"></div>
 <section class="band" id="reading">
   <div class="wrap">
     <div class="head"><h2>閱讀筆記</h2><a class="more" href="reading.html">全部 ${notes.length} 篇</a></div>
     <div class="books six">${notes.filter(n => n.featured).sort((a, b) => a.featured - b.featured).slice(0, 6).map(n => book(n)).join('')}</div>
   </div>
-</section>`,
-  scripts: '<script src="sound.js"></script><script src="hero.js"></script>',
+</section>
+<div class="edge" data-scene="mail" data-ground=".grass" aria-hidden="true"></div>`,
+  scripts: '<script src="sound.js"></script><script src="hero.js"></script><script src="edges.js"></script>',
 })
 
 const years = [...new Set(notes.map(n => n.date.slice(0, 4)))]
@@ -225,7 +230,7 @@ rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist/reading', { recursive: true })
 cpSync('static', 'dist', { recursive: true })
 cpSync(dir + 'images', 'dist/reading/images', { recursive: true })
-for (const f of ['style.css', 'site.js', 'sound.js', 'hero.js', 'reading.js']) cpSync('src/' + f, 'dist/' + f)
+for (const f of ['style.css', 'site.js', 'sound.js', 'hero.js', 'edges.js', 'reading.js']) cpSync('src/' + f, 'dist/' + f)
 writeFileSync('dist/reading-index.js', 'window.NOTES=' + JSON.stringify(notes.map(n => n.body.replace(/\s+/g, ' ').toLowerCase())).replace(/</g, '\\u003c'))
 // 在 css 和 js 的網址加上內容代碼，檔案一改網址就變，瀏覽器不會拿到舊檔
 const stamp = html => html.replace(/(?<=(?:src|href)="(?:\.\.\/)?)([\w-]+\.(?:js|css))(?=")/g, f => f + '?v=' + createHash('sha256').update(readFileSync('dist/' + f)).digest('hex').slice(0, 8))
