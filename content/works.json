@@ -1,0 +1,108 @@
+{
+  "main": [
+    {
+      "id": "amiibo",
+      "name": "amiibo Store",
+      "star": "amiibo 商店",
+      "line": "任天堂 amiibo 購物網站，從逛商品、購物車、結帳到後台出貨都能操作。",
+      "points": ["訂單狀態機：下單、付款、出貨、退貨、取消", "會員登入、中英文切換、下單與出貨通知信", "後台可管理商品與訂單"],
+      "how": "參考 xdite 的教學，基礎全部手寫",
+      "tags": ["Ruby on Rails 8", "PostgreSQL", "Tailwind CSS", "Devise", "AASM"],
+      "url": "https://jdstore20260510.onrender.com/",
+      "open": "試用網站",
+      "note": "放在免費主機，第一次開啟約需 30 秒。",
+      "github": "https://github.com/a892842486/amiibo-store",
+      "video": "img/amiibo.mp4",
+      "image": "img/amiibo.jpg",
+      "alt": "amiibo Store 首頁，接著示範選購、結帳與後台訂單"
+    },
+    {
+      "id": "daily",
+      "name": "日常手帖",
+      "star": "日常手帖",
+      "line": "把番茄鐘、每日打卡、任務看板、便籤和行事曆放在一起的生產力工具。",
+      "points": ["網頁、Windows、macOS、Android 都能用", "10 種語言（含台語）、15 種主題、10 種字體", "資料可以匯出，換裝置再匯入"],
+      "how": "與 GPT 問答協作",
+      "tags": ["React", "TypeScript", "Tauri", "Tailwind CSS", "Vite"],
+      "url": "https://a892842486.github.io/daily-workspace/",
+      "open": "打開使用",
+      "extra": { "label": "下載桌面與 Android 版", "url": "https://github.com/a892842486/daily-workspace/releases" },
+      "github": "https://github.com/a892842486/daily-workspace",
+      "video": "img/daily.mp4",
+      "image": "img/daily.jpg",
+      "note": "影片裡是範例資料。",
+      "alt": "日常手帖操作示範：番茄鐘、打卡、拖曳任務、便籤、月曆、倒數計時、切換主題與語言"
+    },
+    {
+      "id": "sunseed",
+      "name": "Sunseed",
+      "star": "Sunseed",
+      "line": "Chrome 影片下載擴充功能，會自動偵測網頁裡的影片。",
+      "points": ["支援 MP4、WebM、HLS、DASH", "選畫質、合併影音、多個任務同時下載"],
+      "how": "全程由 Claude 寫，我負責需求與測試",
+      "tags": ["TypeScript", "Chrome Extension"],
+      "url": "https://github.com/a892842486/sunseed/releases/latest",
+      "open": "下載擴充功能",
+      "github": "https://github.com/a892842486/sunseed",
+      "image": "img/sunseed.webp",
+      "alt": "Sunseed 偵測到網頁影片，顯示 1080p 與下載按鈕"
+    },
+    {
+      "id": "jp",
+      "name": "JP Learning",
+      "star": "日文練習",
+      "line": "為自己做的日文口說網站，練到日本真的會用到的對話。",
+      "points": ["逐句播放、整段播放、影子跟讀、調語速", "目前寫到第五課，還在增加"],
+      "how": "Claude 寫程式骨幹，教材和 GPT 討論",
+      "tags": ["HTML", "JavaScript", "AivisSpeech"],
+      "url": "https://a892842486.github.io/jp-learning/",
+      "open": "開始練習",
+      "github": "https://github.com/a892842486/jp-learning",
+      "image": "img/jp.webp",
+      "alt": "JP Learning 第一課，便利商店結帳的日文對話"
+    }
+  ],
+  "small": [
+    {
+      "name": "星星晚安",
+      "line": "帶小兔收集星星的像素小遊戲，也是這個網站開場動畫的主角。",
+      "how": "用 Codex 製作，我負責測試與調整",
+      "url": "https://a892842486.github.io/StarGame/",
+      "open": "打開",
+      "github": "https://github.com/a892842486/StarGame",
+      "image": "img/star.webp",
+      "alt": "星星晚安的遊戲畫面，小兔站在小屋前的草地"
+    },
+    {
+      "name": "Shared Notes",
+      "line": "整理程式、Linux 與工具筆記的網站，配色和版面自己客製。",
+      "how": "MkDocs Material 主題，自訂 CSS",
+      "url": "https://a892842486.github.io/shared-notes/",
+      "open": "打開",
+      "github": "https://github.com/a892842486/shared-notes",
+      "image": "img/notes-light.webp",
+      "imageDark": "img/notes-dark.webp",
+      "alt": "Shared Notes 的 Linux 發行版筆記頁"
+    },
+    {
+      "name": "Bamu Portfolio",
+      "line": "這個網站的前身。有後台，可以管理作品、技能排序和閱讀筆記。",
+      "how": "Rails 8，前半手寫、後半用 GPT",
+      "url": "https://github.com/a892842486/bamu-portfolio",
+      "github": "https://github.com/a892842486/bamu-portfolio",
+      "open": "看程式碼",
+      "video": "img/bamu.mp4",
+      "image": "img/bamu.webp",
+      "alt": "Bamu Portfolio 操作示範：深色模式、作品、搜尋閱讀筆記、後台拖曳排序技能"
+    }
+  ],
+  "timeline": [
+    { "date": "2026 年 5 月", "name": "amiibo Store", "text": "手寫 Rails 購物網站" },
+    { "date": "7 月", "name": "Bamu Portfolio", "text": "加上後台與閱讀筆記，開始用 GPT" },
+    { "date": "10 月", "name": "Shared Notes", "text": "靜態網站與客製 CSS" },
+    { "date": "11 月", "name": "日常手帖", "text": "React 加 Tauri，做到跨平台" },
+    { "date": "12 月 18 日", "name": "星星晚安", "text": "初次嘗試 Codex 做遊戲" },
+    { "date": "12 月 20 日", "name": "JP Learning", "text": "Claude 搭配 GPT" },
+    { "date": "12 月 21 日", "name": "Sunseed", "text": "全程用 Claude 開發" }
+  ]
+}
