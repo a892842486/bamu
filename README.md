@@ -28,7 +28,8 @@ images: book-name-1.webp, book-name-2.webp
 
 - `main` 是開場動畫的四顆星，固定四件。其他作品加在 `small`，數量不限，順序就是選單的順序。
 - 每件作品要有 `id`（英文，會變成網址）、`kind`（類型）、`date`（日期最新的會自動標「最新」）、`color`（那一件的底色）。
-- `points`、`tags`、`video`、`note` 可以不寫。
+- `docs` 是開發筆記的連結，挑三、四篇最能看出怎麼解決問題的就好。
+- `points`、`tags`、`video`、`note`、`docs` 可以不寫。
 
 ## 在自己電腦預覽
 

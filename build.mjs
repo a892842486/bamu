@@ -121,6 +121,7 @@ const work = w => `<article class="work" id="${w.id}" style="--c:${w.color}" ari
     ${w.points ? `<ul>${w.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
     <p class="how"><b>怎麼做的</b>${esc(w.how)}</p>
     ${w.tags ? `<p class="tags">${w.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
+    ${w.docs ? `<p class="docs"><b>開發筆記</b>${w.docs.map(d => `<a href="${d.url}">${esc(d.label)}</a>`).join('')}</p>` : ''}
     <p class="go">${w.url !== w.github ? `<a class="btn" href="${w.url}">${esc(w.open)}</a>` : ''}<a class="btn ghost" href="${w.github}">GitHub</a>${w.extra ? `<a class="more" href="${w.extra.url}">${esc(w.extra.label)}</a>` : ''}</p>
     ${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}
   </div>

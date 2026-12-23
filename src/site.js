@@ -51,7 +51,7 @@
     }
     const choose = i => { show(i); history.replaceState(null, '', '#' + works[now].id) }
     const find = hash => works.findIndex(w => '#' + w.id === hash)
-    const go = hash => { const i = find(hash); if (i >= 0) { show(i); document.getElementById('works').scrollIntoView() } }
+    const go = (hash, behavior = 'auto') => { const i = find(hash); if (i >= 0) { show(i); document.getElementById('works').scrollIntoView({ behavior }) } }
     root.classList.add('js')
     pick.hidden = document.querySelector('.turn').hidden = false
     tabs.forEach((b, i) => b.addEventListener('click', () => choose(i)))
@@ -63,7 +63,16 @@
     })
     addEventListener('popstate', () => go(location.hash))
     show(Math.max(0, find(location.hash)))
-    if (find(location.hash) >= 0) go(location.hash)
+    // 從網址直接打開某件作品：停在「作品」標題，讓人看得到上面的選單。
+    // 瀏覽器載入完會自己再捲一次，所以載入後要再對齊；訪客已經動過就不打擾
+    if (find(location.hash) >= 0) {
+      let moved = false
+      for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(type, () => { moved = true }, { once: true, passive: true })
+      const align = () => { if (!moved) go(location.hash, 'instant') }
+      align()
+      addEventListener('load', () => { requestAnimationFrame(align); setTimeout(align, 300) })
+      document.fonts.ready.then(align)
+    }
   }
 
   // 放大看：從小影片目前的時間接著播

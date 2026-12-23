@@ -14,6 +14,12 @@
       "url": "https://jdstore20260510.onrender.com/",
       "open": "試用網站",
       "note": "放在免費主機，第一次開啟約需 30 秒。",
+      "docs": [
+        { "label": "會員登入", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/amiibo-store-03-user-authentication-devise/" },
+        { "label": "後台管理", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/amiibo-store-04-crud-admin/" },
+        { "label": "訂單狀態機", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/amiibo-store-05-order-state-machine/" },
+        { "label": "部署上線", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/amiibo-store-07-rails-deployment-on-render/" }
+      ],
       "github": "https://github.com/a892842486/amiibo-store",
       "video": "img/amiibo.mp4",
       "image": "img/amiibo.jpg",
@@ -33,6 +39,11 @@
       "url": "https://a892842486.github.io/daily-workspace/",
       "open": "打開使用",
       "extra": { "label": "下載桌面與 Android 版", "url": "https://github.com/a892842486/daily-workspace/releases" },
+      "docs": [
+        { "label": "產品規劃", "url": "https://a892842486.github.io/shared-notes/Tech/programming/React/%E4%BD%9C%E5%93%816-02-%E7%94%A2%E5%93%81%E8%A6%8F%E5%8A%83/" },
+        { "label": "功能規格", "url": "https://a892842486.github.io/shared-notes/Tech/programming/React/%E4%BD%9C%E5%93%816-03-%E5%8A%9F%E8%83%BD%E8%A6%8F%E6%A0%BC/" },
+        { "label": "技術設計", "url": "https://a892842486.github.io/shared-notes/Tech/programming/React/%E4%BD%9C%E5%93%816-04-%E6%8A%80%E8%A1%93%E8%A8%AD%E8%A8%88/" }
+      ],
       "github": "https://github.com/a892842486/daily-workspace",
       "video": "img/daily.mp4",
       "image": "img/daily.jpg",
@@ -113,6 +124,12 @@
       "line": "這個網站的前身。有後台，可以管理作品、技能排序和閱讀筆記。",
       "how": "Rails 8，前半手寫、後半用 GPT",
       "url": "https://github.com/a892842486/bamu-portfolio",
+      "docs": [
+        { "label": "資料庫關聯", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/bamu-portfolio-01-model-associations/" },
+        { "label": "拖曳排序", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/bamu-portfolio-03-stimulus-drag-sort/" },
+        { "label": "多圖上傳", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/bamu-portfolio-06-project-image/" },
+        { "label": "深色模式", "url": "https://a892842486.github.io/shared-notes/Tech/programming/Ruby-on-Rails/reading-blog-04-dark-mode/" }
+      ],
       "github": "https://github.com/a892842486/bamu-portfolio",
       "open": "看程式碼",
       "video": "img/bamu.mp4",

@@ -54,9 +54,9 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px
 .turn button{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:10px;background:var(--field)}.turn button:hover{background:var(--btn);color:var(--btnink)}
 .turn svg{width:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .stage{display:grid;gap:28px}
-.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(22px,3.2vw,44px);align-items:center;padding:clamp(16px,2.4vw,32px);border-radius:20px;background:color-mix(in srgb,var(--c) 17%,var(--bg))}
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(22px,3.2vw,44px);align-items:start;padding:clamp(16px,2.4vw,32px);border-radius:20px;background:color-mix(in srgb,var(--c) 17%,var(--bg))}
 .kind{display:flex;align-items:center;gap:10px;font-weight:700}.kind::before{content:"";width:14px;height:14px;background:var(--c)}
-.js .stage{gap:0}.js .work{grid-area:1/1;opacity:0;visibility:hidden}.js .work.on{opacity:1;visibility:visible;transition:opacity .3s}
+.js .stage{gap:0}.js .work{scroll-margin-top:270px}.js .work:not(.on){display:none}.js .work.on{animation:show .3s}@keyframes show{from{opacity:0}}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:20px 16px;margin:6px 0 30px}
 .tab{position:relative;display:grid;gap:2px;align-content:start;padding:0;border:0;background:none;text-align:left;line-height:1.4}
 .thumb{position:relative;display:block;margin-bottom:8px;padding:6px;border-radius:12px;background:color-mix(in srgb,var(--c) 26%,var(--bg));transition:transform .2s}
@@ -73,7 +73,8 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px
 .dark{display:none!important}:root[data-theme=dark] .dark{display:block!important}:root[data-theme=dark] .lite{display:none}
 .text{display:grid;gap:14px;align-content:start}.line{font-size:19px;line-height:1.65}
 .text ul{margin:0;padding-left:1.2em;color:var(--sub)}.text li::marker{color:var(--key)}
-.how b{color:var(--key);margin-right:10px}
+.how b,.docs b{color:var(--key);margin-right:10px}
+.docs a{display:inline-block;padding:4px 0;margin-right:14px;color:inherit}.docs a:hover{color:var(--key)}
 .tags{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;color:var(--sub)}
 
 .band{background:var(--field)}.band>.wrap{padding-block:clamp(44px,6vw,80px)}
@@ -113,9 +114,9 @@ footer .wrap{padding-block:44px 60px;display:grid;gap:14px}
 #copy{min-height:44px;padding:4px 18px;border:2px solid currentColor;border-radius:10px;background:none;white-space:nowrap}
 
 @media(max-width:900px){.path{grid-template-columns:1fr}.path li{padding:0 0 24px 34px}.path li::before{top:0;bottom:0;left:6px;right:auto;width:4px;height:auto}.path li::after{top:4px}.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.work,.about{grid-template-columns:minmax(0,1fr)}.hi{max-width:380px}.js .work:not(.on){display:none}.js .pick:not([hidden]){display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 20px;padding:18px 16px 6px}.tab{flex:0 0 132px;scroll-snap-align:center}}
+@media(max-width:860px){.work,.about{grid-template-columns:minmax(0,1fr)}.hi{max-width:380px}.js .pick:not([hidden]){display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 20px;padding:18px 16px 6px}.tab{flex:0 0 132px;scroll-snap-align:center}}
 @media(max-width:760px){#keys{bottom:66px}}
 @media(max-width:699px){.hero{height:min(680px,calc(100svh - 68px))}.say{padding-top:28px}}
 @media(max-width:520px){#totop svg{width:60px;height:auto}.top{min-height:60px}.me{font-size:16px;gap:7px}.me img{width:26px;height:26px}.top nav a{padding:10px 5px;font-size:15px}.top nav a[href$="#path"]{display:none}.books:not(.six){grid-template-columns:repeat(2,minmax(0,1fr))}.six{gap:22px 14px}.six b{font-size:16px}.six time{display:none}.cover{border-radius:8px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dark{display:block!important}:root:not([data-theme=light]) .lite{display:none}:root:not([data-theme=light]) #theme svg:last-child{display:block}:root:not([data-theme=light]) #theme svg:first-child{display:none}}
