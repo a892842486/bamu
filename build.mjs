@@ -65,7 +65,7 @@ const page = ({ title, desc, root = '', body, scripts = '', here = '' }) => `<!D
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="${root}style.css">
 </head>
-<body>
+<body${here ? '' : ' class="home"'}>
 <a class="skip" href="#main">跳到內容</a>
 <header class="top wrap">
   <a class="me" href="${root}index.html"><img src="${root}img/favicon.svg" alt="" width="30" height="30">${esc(site.name)}</a>
@@ -82,11 +82,12 @@ ${body}
 </main>
 <footer id="contact">
   <div class="grass" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap"><div class="letter">
     <h2>聯絡我</h2>
     <div class="mail"><a href="mailto:${site.email}">${site.email}</a><button id="copy" type="button" data-copy="${site.email}">複製</button></div>
     <p><a href="${site.github}">github.com/a892842486</a></p>
-  </div>
+    <div class="stamp" aria-hidden="true"><svg viewBox="0 0 20 24" shape-rendering="crispEdges"><path fill="#9cd3ea" d="M0 0h20v24H0z"/><path fill="#7fb064" d="M0 19h20v5H0z"/><path fill="#f2d9bd" d="M5 3h3v7H5zM12 3h3v7h-3zM4 9h12v11H4z"/><path fill="#d89991" d="M6 4h1v5H6zM13 4h1v5h-1z"/><path fill="#fff0db" d="M5 12h10v7H5z"/><path fill="#45364c" d="M6 12h2v2H6zM12 12h2v2h-2z"/><path fill="#d88f8c" d="M9 15h2v1H9z"/></svg><b></b></div>
+  </div></div>
 </footer>
 <div class="corner" hidden>
   ${here ? '' : `<button class="music" type="button" hidden>關掉音樂</button>`}
@@ -195,7 +196,7 @@ const home = page({
   </div>
 </section>
 <div class="edge" data-scene="mail" data-ground=".grass" aria-hidden="true"></div>`,
-  scripts: '<script src="sound.js"></script><script src="hero.js"></script><script src="edges.js"></script>',
+  scripts: '<script src="sound.js"></script><script src="lane.js"></script><script src="hero.js"></script><script src="edges.js"></script><script src="post.js"></script><script src="road.js"></script>',
 })
 
 const years = [...new Set(notes.map(n => n.date.slice(0, 4)))]
@@ -230,7 +231,7 @@ rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist/reading', { recursive: true })
 cpSync('static', 'dist', { recursive: true })
 cpSync(dir + 'images', 'dist/reading/images', { recursive: true })
-for (const f of ['style.css', 'site.js', 'sound.js', 'hero.js', 'edges.js', 'reading.js']) cpSync('src/' + f, 'dist/' + f)
+for (const f of ['style.css', 'site.js', 'sound.js', 'lane.js', 'hero.js', 'edges.js', 'post.js', 'road.js', 'reading.js']) cpSync('src/' + f, 'dist/' + f)
 writeFileSync('dist/reading-index.js', 'window.NOTES=' + JSON.stringify(notes.map(n => n.body.replace(/\s+/g, ' ').toLowerCase())).replace(/</g, '\\u003c'))
 // 在 css 和 js 的網址加上內容代碼，檔案一改網址就變，瀏覽器不會拿到舊檔
 const stamp = html => html.replace(/(?<=(?:src|href)="(?:\.\.\/)?)([\w-]+\.(?:js|css))(?=")/g, f => f + '?v=' + createHash('sha256').update(readFileSync('dist/' + f)).digest('hex').slice(0, 8))

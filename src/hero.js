@@ -8,6 +8,7 @@
   let W, H, U, gy, door, goal, spots, back, t = 0, raf = 0, last = 0
   // 操作小兔用的狀態：位置、離地高度、垂直速度、方向、腳步、門打開的程度
   let game = 0, px = 0, up = 0, vy = 0, dir = 1, step = 0, open = false, swing = 0
+  let away = false // 小兔出門了（見 road.js），開場畫面就不畫牠
   let held = [], nudge = 0 // 按住的鍵（後按的在最後）；輕點一下至少會走的秒數
 
   const night = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : sysDark.matches
@@ -69,9 +70,12 @@
     for (let i = 0; i < W / 17; i++) { const x = i * 17 + hash(i + 3) * 12; if (Math.abs(x - door - 20) > 50) tree(c, x, gy + 1, 4 + Math.floor(hash(i + 40) * 4), n ? '#2c4a4b' : '#5f9a72', n ? '#355654' : '#70aa7c') }
     r(c, 0, gy, W, H, p.field); r(c, 0, gy + (H - gy) * 0.6, W, H, p.front)
     for (let x = 0; x < W; x += 3) if (hash(x) > .5) { r(c, x, gy - 1, 1, 1, p.field); r(c, x, gy + (H - gy) * .6 - 1, 2, 1, p.front) }
-    r(c, 0, gy + 9, door + 12, 4, p.path); r(c, 0, gy + 12, door + 4, 3, p.path2)
-    for (let x = 3; x < door; x += 9) r(c, x + hash(x) * 5, gy + 10, 3, 1, p.path2)
-    for (let i = 0; i < W / 7; i++) { const x = hash(i + 300) * W, y = gy + 3 + hash(i + 500) * (H - gy - 6); if (y > gy + 7 && y < gy + 17 && x < door + 14) continue; r(c, x, y, 4, 2, p.tuft); r(c, x + 1, y - 1, 1, 1, p.tuft); if (i % 2) r(c, x + 2, y - 2, 2, 2, i % 4 === 1 ? p.bloom : '#e8895f') }
+    // 有小路的時候，門前的路往右延伸，再轉彎往下
+    const lx = lane.on.matches ? Math.round(lane.x() / U) : 0, hw = Math.round(20 / U), far = lx ? lx + hw : door + 12
+    if (lx) { r(c, lx - hw, gy + 9, hw * 2, H, p.path); r(c, lx - hw, gy + 15, 1, H, p.path2); r(c, lx + hw - 1, gy + 11, 1, H, p.path2) }
+    r(c, 0, gy + 9, far, 4, p.path); r(c, 0, gy + 12, lx ? lx - hw : door + 4, 3, p.path2)
+    for (let x = 3; x < (lx ? lx - hw : door); x += 9) r(c, x + hash(x) * 5, gy + 10, 3, 1, p.path2)
+    for (let i = 0; i < W / 7; i++) { const x = hash(i + 300) * W, y = gy + 3 + hash(i + 500) * (H - gy - 6); if (y > gy + 7 && y < gy + 17 && x < far + 2 || lx && Math.abs(x + 2 - lx) < 11) continue; r(c, x, y, 4, 2, p.tuft); r(c, x + 1, y - 1, 1, 1, p.tuft); if (i % 2) r(c, x + 2, y - 2, 2, 2, i % 4 === 1 ? p.bloom : '#e8895f') }
     house(c, p, n)
   }
   function house(c, p, n) {
@@ -136,9 +140,10 @@
     })
     if (night()) for (let i = 0; i < 7; i++) if (Math.sin(t * 2.2 + i * 1.7) > -.2) r(g, hash(i + 70) * W + Math.sin(t * .8 + i) * 6, gy - 6 + hash(i + 20) * 24 + Math.cos(t + i) * 3, 2, 2, '#fff1a8')
     if (swing) openDoor()
-    if (t < LEN) rabbit(rx(t), gy + 12, t * 9, t >= WALK)
+    if (away) { /* 在 road.js 畫 */ }
+    else if (t < LEN) rabbit(rx(t), gy + 12, t * 9, t >= WALK)
     else rabbit(px, gy + 12, step, !moving(), dir, Math.round(up))
-    const near = t >= LEN && Math.abs(px - door) < 26
+    const near = !away && t >= LEN && Math.abs(px - door) < 26
     doorBtn.hidden = !near
     if (near) { doorBtn.style.left = (door + 6) * U + 'px'; doorBtn.style.top = (gy - 25) * U + 'px'; doorBtn.textContent = open ? 'E 關門' : 'E 開門' }
   }
@@ -150,8 +155,8 @@
   const end = () => { t = LEN; stop(); hint.hidden = false; draw() }
   function tick(now) {
     const was = t
-    t += clamp((now - last) / 1000, 0, .05); last = Math.max(last, now)
-    if (hero.getBoundingClientRect().bottom > 0) {
+    t += clamp((now - last) / 1000, 0, .05) * (away ? 8 : 1); last = Math.max(last, now) // 小兔先出門了，星星就快轉收尾
+    if (!away && hero.getBoundingClientRect().bottom > 0) {
       const passed = s => was < s && t >= s
       links.forEach((_, i) => { if (passed(when(i))) sound.fx('star', i) })
       if (passed(9.5)) sound.fx('done')
@@ -161,6 +166,7 @@
     draw(); raf = requestAnimationFrame(tick)
   }
   const play = () => {
+    lane.reset?.()
     cancelAnimationFrame(game); game = 0; held = []; nudge = 0
     px = goal; up = vy = swing = 0; dir = 1; open = false; hint.hidden = true
     t = 0; last = performance.now(); raf = requestAnimationFrame(tick); label()
@@ -169,6 +175,7 @@
 
   // ── 操作小兔 ──
   function move(now) {
+    if (away) { game = 0; return }
     // 第一格的時間可能比按鍵還早，不能讓 dt 變成負的
     const dt = clamp((now - last) / 1000, 0, .05); last = Math.max(last, now); t += dt
     if (moving()) { dir = way() || dir; px = clamp(px + dir * 72 * dt, 0, W - 16); if (!up) foot(step, step + dt * 12); step += dt * 12; nudge -= dt }
@@ -179,7 +186,7 @@
     // 沒事做就停下來，不耗電
     game = moving() || up || vy || swing !== +open ? requestAnimationFrame(move) : 0
   }
-  const wake = () => { if (!game) { last = performance.now(); game = requestAnimationFrame(move) } }
+  const wake = () => { if (!game && !away) { last = performance.now(); game = requestAnimationFrame(move) } }
   const toggleDoor = () => { open = !open; sound.fx(open ? 'open' : 'close'); wake() }
   doorBtn.addEventListener('click', toggleDoor)
   let touched = false // 玩過小兔之後，空白鍵才拿來跳，平常留給捲動頁面
@@ -190,6 +197,7 @@
     const k = KEYS[e.code]
     if (!k || (e.code === 'Space' && (!touched || e.target.closest('a,button')))) return
     e.preventDefault(); touched = true
+    lane.call?.()
     if (e.repeat) return
     held = held.filter(c => c !== e.code).concat(e.code)
     if (k !== 'jump') { dir = k === 'right' ? 1 : -1; nudge = .07 }
@@ -200,6 +208,17 @@
   const repaint = () => { paintBack(); draw() }
   new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   sysDark.addEventListener('change', repaint)
+  // 給 road.js 用：小兔在哪、出門、回家。位置都是整頁的 px，y 是腳的高度
+  const topOf = () => hero.getBoundingClientRect().top + scrollY
+  lane.hero = {
+    get u() { return U }, get door() { return door * U }, get goal() { return goal * U },
+    x: () => (t < LEN ? rx(t) : px) * U,
+    y: () => topOf() + hero.clientHeight - (H - gy - 12) * U,
+    bottom: () => topOf() + hero.clientHeight,
+    leave() { away = true; up = vy = 0; draw() },
+    arrive(x) { away = false; if (t < LEN) return; px = clamp(x / U, 0, W - 16); dir = 1; draw(); if (held.length) wake() },
+  }
+  lane.on.addEventListener('change', layout)
   if (calm.matches) t = LEN
   layout()
   new ResizeObserver(() => { if (Math.ceil(hero.clientWidth / U) !== W || Math.ceil(hero.clientHeight / U) !== H) layout() }).observe(hero)
