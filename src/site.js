@@ -6,9 +6,9 @@
     try { localStorage.setItem('theme', root.dataset.theme) } catch {}
   })
 
-  // 右下角的置頂按鈕：往下捲超過半個畫面才出現
+  // 右下角的置頂按鈕：往下捲超過一個畫面才出現，免得擋住第一件作品
   const top = document.getElementById('totop')
-  const reach = () => { top.parentElement.hidden = scrollY < innerHeight * .6 }
+  const reach = () => { top.parentElement.hidden = scrollY < innerHeight * .6; top.hidden = scrollY < innerHeight * 1.2 }
   addEventListener('scroll', reach, { passive: true }); reach()
   top.addEventListener('click', () => scrollTo({ top: 0 }))
 
@@ -18,19 +18,52 @@
     setTimeout(() => { copy.textContent = '複製' }, 2000)
   })
 
-  // 作品示範影片：進入畫面才播放，按鈕可以停
+  // 作品示範影片：進入畫面、而且是台上那一件才播放，按鈕可以停
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
-  for (const v of document.querySelectorAll('.shot video')) {
-    const b = v.closest('.shot').querySelector('.play')
-    let stopped = calm.matches
+  const films = [...document.querySelectorAll('.shot video')].map(v => {
+    const b = v.closest('.shot').querySelector('.play'), f = { near: false, stopped: calm.matches }
     const label = () => { b.textContent = v.paused ? '播放示範' : '暫停' }
+    f.sync = () => {
+      const show = f.near && (!root.classList.contains('js') || v.closest('.work').classList.contains('on'))
+      if (show && !f.stopped) v.play().catch(() => {})
+      else if (!show) v.pause()
+    }
     v.addEventListener('play', label)
     v.addEventListener('pause', label)
-    b.addEventListener('click', () => { if (v.paused) { stopped = false; v.play().catch(() => {}) } else { stopped = true; v.pause() } })
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !stopped) v.play().catch(() => {})
-      else if (!e.isIntersecting) v.pause()
-    }, { threshold: 0.4 }).observe(v)
+    b.addEventListener('click', () => { if (v.paused) { f.stopped = false; v.play().catch(() => {}) } else { f.stopped = true; v.pause() } })
+    new IntersectionObserver(([e]) => { f.near = e.isIntersecting; f.sync() }, { threshold: 0.4 }).observe(v)
+    return f
+  })
+
+  // 作品區：一次看一件，用選單、左右按鈕、星星或網址切換
+  const stage = document.querySelector('.stage')
+  if (stage) {
+    const works = [...stage.children], tabs = [...document.querySelectorAll('.tab')], pick = document.querySelector('.pick')
+    let now = 0
+    const show = i => {
+      now = (i + works.length) % works.length
+      works.forEach((w, k) => w.classList.toggle('on', k === now))
+      tabs.forEach((b, k) => b.setAttribute('aria-pressed', k === now))
+      document.getElementById('nth').textContent = `${now + 1} / ${works.length}`
+      const b = tabs[now]
+      pick.scrollTo({ left: b.offsetLeft - (pick.clientWidth - b.offsetWidth) / 2 })
+      films.forEach(f => f.sync())
+    }
+    const choose = i => { show(i); history.replaceState(null, '', '#' + works[now].id) }
+    const find = hash => works.findIndex(w => '#' + w.id === hash)
+    const go = hash => { const i = find(hash); if (i >= 0) { show(i); document.getElementById('works').scrollIntoView() } }
+    root.classList.add('js')
+    pick.hidden = document.querySelector('.turn').hidden = false
+    tabs.forEach((b, i) => b.addEventListener('click', () => choose(i)))
+    document.getElementById('prev').addEventListener('click', () => choose(now - 1))
+    document.getElementById('next').addEventListener('click', () => choose(now + 1))
+    for (const a of document.querySelectorAll('a[href^="#"]')) if (find(a.hash) >= 0) a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return
+      e.preventDefault(); history.pushState(null, '', a.hash); go(a.hash)
+    })
+    addEventListener('popstate', () => go(location.hash))
+    show(Math.max(0, find(location.hash)))
+    if (find(location.hash) >= 0) go(location.hash)
   }
 
   // 放大看：從小影片目前的時間接著播

@@ -30,8 +30,9 @@ const sound = (() => {
     land: t => note(out, t, 170, .09, .2, 'triangle', 70),
     star: (t, i) => [0, 4, 7].forEach((k, n) => note(out, t + n * .07, hz(72 + [0, 2, 4, 7][i] + k), .22, .11)),
     done: t => [72, 76, 79, 84, 88].forEach((n, i) => note(out, t + i * .09, hz(n), .5, .13, 'triangle')),
-    open: t => { note(out, t, 150, .16, .12, 'triangle', 260); note(out, t + .14, hz(76), .16, .08) },
-    close: t => { note(out, t, 250, .12, .12, 'triangle', 140); note(out, t + .12, 95, .12, .3, 'triangle', 55) },
+    // 開門：吱——呀一聲再叮咚；關門：短短一聲吱，然後「砰」
+    open: t => { note(out, t, 230, .2, .17, 'square', 560); note(out, t + .2, hz(76), .22, .2); note(out, t + .31, hz(83), .4, .2) },
+    close: t => { note(out, t, 520, .13, .14, 'square', 240); note(out, t + .13, 330, .1, .16, 'square', 120); note(out, t + .13, 170, .26, .34, 'triangle', 60) },
   }
   const fx = (name, i) => {
     if (!fxOn || !touched || !Ctx || document.hidden) return

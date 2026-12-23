@@ -43,6 +43,8 @@ const render = body => body.split(/\n\s*\n+/).map(b => {
 
 // ── 版型 ────────────────────────────────────
 const icon = {
+  left: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>',
+  right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>',
   moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg>',
   sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M5 19l1.700-1.700M17.300 6.700 19 5"/></svg>',
 }
@@ -60,7 +62,7 @@ const page = ({ title, desc, root = '', body, scripts = '', here = '' }) => `<!D
 <link rel="icon" href="${root}img/favicon.svg" type="image/svg+xml">
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;800&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="${root}style.css">
 </head>
 <body>
@@ -88,7 +90,7 @@ ${body}
 </footer>
 <div class="corner" hidden>
   ${here ? '' : `<button class="music" type="button" hidden>關掉音樂</button>`}
-  <button id="totop" type="button" aria-label="回到最上面" title="回到最上面"><svg viewBox="0 0 18 24" width="54" height="72" shape-rendering="crispEdges" aria-hidden="true"><g class="ears"><path fill="#f2d9bd" d="M4 1h4v10H4zM10 1h4v10h-4z"/><path fill="#d89991" d="M5 3h2v8H5zM11 3h2v8h-2z"/></g><path class="block" d="M1 9h16v1h1v13h-1v1H1v-1H0V10h1z"/><path class="arrow" d="M8 12h2v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v6H8v-6H7v1H6v1H4v-2h1v-1h1v-1h1v-1h1z"/></svg></button>
+  <button id="totop" type="button" aria-label="回到最上面" title="回到最上面"><svg viewBox="0 0 26 28" width="78" height="84" shape-rendering="crispEdges" aria-hidden="true"><g class="peek"><path fill="#f2d9bd" d="M7 1h4v9H7zM14 1h4v9h-4zM5 8h15v12H5z"/><path fill="#d89991" d="M8 3h2v6H8zM15 3h2v6h-2z"/><path fill="#45364c" d="M8 10h2v2H8zM15 10h2v2h-2z"/></g><path fill="#5b6374" d="M7 13h12v1h3v2h2v3h1v8H1v-8h1v-3h2v-2h3z"/><path fill="#747d8f" d="M7 13h12v1h2v2h2v3h1v6H3v-1H2v-5h1v-3h2v-2h2z"/><path fill="#969fae" d="M8 13h7v1H8zM5 15h3v1H5zM3 18h2v1H3z"/><path fill="#7da25f" d="M17 13h3v1h2v2h-3v-1h-2zM1 25h5v2H1zM21 26h4v1h-4z"/><path fill="#fff8e6" d="M12 16h2v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v5h-2v-5h-1v1h-1v1H8v-2h1v-1h1v-1h1v-1h1z"/></svg></button>
 </div>
 <script src="${root}site.js"></script>
 ${scripts}
@@ -107,26 +109,26 @@ const shot = w => `<div class="shot">
     ${w.video ? `<div class="ctl"><button class="play" type="button">播放示範</button><button class="zoom" type="button" data-name="${esc(w.name)}">放大看</button></div>` : ''}
   </div>`
 
-const main = w => `<article class="work" id="${w.id}">
+// 作品區：主舞台一次放一件，上面的選單切換
+const all = [...works.main, ...works.small]
+const newest = all.reduce((a, b) => b.date > a.date ? b : a)
+const work = w => `<article class="work" id="${w.id}" style="--c:${w.color}" aria-labelledby="tab-${w.id}">
   ${shot(w)}
   <div class="text">
+    <p class="kind">${esc(w.kind)}</p>
     <h3>${esc(w.name)}</h3>
     <p class="line">${esc(w.line)}</p>
-    <ul>${w.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+    ${w.points ? `<ul>${w.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
     <p class="how"><b>怎麼做的</b>${esc(w.how)}</p>
-    <p class="tags">${w.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>
-    <p class="go"><a class="btn" href="${w.url}">${esc(w.open)}</a><a class="btn ghost" href="${w.github}">GitHub</a>${w.extra ? `<a class="more" href="${w.extra.url}">${esc(w.extra.label)}</a>` : ''}</p>
+    ${w.tags ? `<p class="tags">${w.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
+    <p class="go">${w.url !== w.github ? `<a class="btn" href="${w.url}">${esc(w.open)}</a>` : ''}<a class="btn ghost" href="${w.github}">GitHub</a>${w.extra ? `<a class="more" href="${w.extra.url}">${esc(w.extra.label)}</a>` : ''}</p>
     ${w.note ? `<p class="note">${esc(w.note)}</p>` : ''}
   </div>
 </article>`
-
-const small = w => `<article class="mini">
-  ${shot(w)}
-  <h3>${esc(w.name)}</h3>
-  <p>${esc(w.line)}</p>
-  <p class="how">${esc(w.how)}</p>
-  <p class="go">${w.url !== w.github ? `<a href="${w.url}">打開</a>` : ''}<a href="${w.github}">GitHub</a></p>
-</article>`
+const tab = w => `<button class="tab" type="button" id="tab-${w.id}" aria-controls="${w.id}" style="--c:${w.color}">
+  <span class="thumb"><img src="${w.image}" alt="" width="320" height="200" loading="lazy">${w === newest ? '<i>最新</i>' : ''}</span>
+  <b>${esc(w.name)}</b><small>${esc(w.kind)}</small></button>`
+const step = t => { const w = all.find(w => w.name === t.name), url = t.url || (w && '#' + w.id); return url ? `<a href="${url}">${esc(t.name)}</a>` : esc(t.name) }
 
 const book = (n, root = '') => `<a class="book" href="${root}reading/${n.slug}.html" data-t="${esc(n.title.toLowerCase())}" data-y="${n.date.slice(0, 4)}">
   <span class="cover">${n.cover ? `<img src="${root}reading/images/${n.cover}" alt="" loading="lazy">` : ''}</span>
@@ -152,17 +154,16 @@ const home = page({
 </section>
 
 <section class="wrap" id="works">
-  <h2>作品</h2>
-  ${works.main.map(main).join('\n')}
+  <div class="head"><h2>作品</h2><p class="turn" hidden><button id="prev" type="button" aria-label="上一件作品">${icon.left}</button><span id="nth" role="status"></span><button id="next" type="button" aria-label="下一件作品">${icon.right}</button></p></div>
+  <div class="pick" role="group" aria-label="選擇作品" hidden>${all.map(tab).join('\n')}</div>
+  <div class="stage">${all.map(work).join('\n')}</div>
   <dialog id="big" aria-labelledby="bigname"><div class="bar"><b id="bigname"></b><button id="bigclose" type="button">關閉</button></div><video controls muted loop playsinline preload="none"></video></dialog>
-  <h2 class="sub">其他作品</h2>
-  <div class="minis">${works.small.map(small).join('\n')}</div>
 </section>
 
 <section class="band" id="path">
   <div class="wrap">
     <h2>從手寫 Rails 到用 AI 開發</h2>
-    <ol class="path">${works.timeline.map(t => `<li><time>${esc(t.date)}</time><b>${esc(t.name)}</b><span>${esc(t.text)}</span></li>`).join('')}</ol>
+    <ol class="path">${works.timeline.map(t => `<li><time>${esc(t.date)}</time><b>${step(t)}</b><span>${esc(t.text)}</span></li>`).join('')}</ol>
     <p class="note">日期是各專案在 GitHub 的第一次提交。</p>
   </div>
 </section>

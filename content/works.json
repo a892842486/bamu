@@ -3,6 +3,9 @@
     {
       "id": "amiibo",
       "name": "amiibo Store",
+      "kind": "購物網站",
+      "date": "2026-05",
+      "color": "#e2603a",
       "star": "amiibo 商店",
       "line": "任天堂 amiibo 購物網站，從逛商品、購物車、結帳到後台出貨都能操作。",
       "points": ["訂單狀態機：下單、付款、出貨、退貨、取消", "會員登入、中英文切換、下單與出貨通知信", "後台可管理商品與訂單"],
@@ -19,6 +22,9 @@
     {
       "id": "daily",
       "name": "日常手帖",
+      "kind": "生產力 App",
+      "date": "2026-11",
+      "color": "#2f9c95",
       "star": "日常手帖",
       "line": "把番茄鐘、每日打卡、任務看板、便籤和行事曆放在一起的生產力工具。",
       "points": ["網頁、Windows、macOS、Android 都能用", "10 種語言（含台語）、15 種主題、10 種字體", "資料可以匯出，換裝置再匯入"],
@@ -36,6 +42,9 @@
     {
       "id": "sunseed",
       "name": "Sunseed",
+      "kind": "Chrome 擴充功能",
+      "date": "2026-12-21",
+      "color": "#e3a51a",
       "star": "Sunseed",
       "line": "Chrome 影片下載擴充功能，會自動偵測網頁裡的影片。",
       "points": ["支援 MP4、WebM、HLS、DASH", "選畫質、合併影音、多個任務同時下載"],
@@ -50,6 +59,9 @@
     {
       "id": "jp",
       "name": "JP Learning",
+      "kind": "日文學習",
+      "date": "2026-12-20",
+      "color": "#d9577f",
       "star": "日文練習",
       "line": "為自己做的日文口說網站，練到日本真的會用到的對話。",
       "points": ["逐句播放、整段播放、影子跟讀、調語速", "目前寫到第五課，還在增加"],
@@ -64,7 +76,11 @@
   ],
   "small": [
     {
+      "id": "star",
       "name": "星星晚安",
+      "kind": "小遊戲",
+      "date": "2026-12-18",
+      "color": "#5b6ee1",
       "line": "帶小兔收集星星的像素小遊戲，也是這個網站開場動畫的主角。",
       "how": "用 Codex 製作，我負責測試與調整",
       "url": "https://a892842486.github.io/StarGame/",
@@ -74,7 +90,11 @@
       "alt": "星星晚安的遊戲畫面，小兔站在小屋前的草地"
     },
     {
+      "id": "notes",
       "name": "Shared Notes",
+      "kind": "筆記網站",
+      "date": "2026-10",
+      "color": "#a8763e",
       "line": "整理程式、Linux 與工具筆記的網站，配色和版面自己客製。",
       "how": "MkDocs Material 主題，自訂 CSS",
       "url": "https://a892842486.github.io/shared-notes/",
@@ -85,7 +105,11 @@
       "alt": "Shared Notes 的 Linux 發行版筆記頁"
     },
     {
+      "id": "portfolio",
       "name": "Bamu Portfolio",
+      "kind": "個人網站",
+      "date": "2026-07",
+      "color": "#5d9c59",
       "line": "這個網站的前身。有後台，可以管理作品、技能排序和閱讀筆記。",
       "how": "Rails 8，前半手寫、後半用 GPT",
       "url": "https://github.com/a892842486/bamu-portfolio",
@@ -103,6 +127,7 @@
     { "date": "11 月", "name": "日常手帖", "text": "React 加 Tauri，做到跨平台" },
     { "date": "12 月 18 日", "name": "星星晚安", "text": "初次嘗試 Codex 做遊戲" },
     { "date": "12 月 20 日", "name": "JP Learning", "text": "Claude 搭配 GPT" },
-    { "date": "12 月 21 日", "name": "Sunseed", "text": "全程用 Claude 開發" }
+    { "date": "12 月 21 日", "name": "Sunseed", "text": "全程用 Claude 開發" },
+    { "date": "12 月 23 日", "name": "這個網站", "text": "我出想法和試玩，Claude 寫程式", "url": "https://github.com/a892842486/bamu" }
   ]
 }

@@ -184,7 +184,7 @@
   doorBtn.addEventListener('click', toggleDoor)
   let touched = false // 玩過小兔之後，空白鍵才拿來跳，平常留給捲動頁面
   addEventListener('keydown', e => {
-    if (t < LEN || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return
+    if (t < LEN || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select,.pick')) return
     if (hero.getBoundingClientRect().bottom < hero.clientHeight * .45) return
     if (e.code === 'KeyE') { if (!doorBtn.hidden && !e.repeat) toggleDoor(); return }
     const k = KEYS[e.code]
