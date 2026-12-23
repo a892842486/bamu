@@ -6,6 +6,12 @@
     try { localStorage.setItem('theme', root.dataset.theme) } catch {}
   })
 
+  // 右下角的置頂按鈕：往下捲超過半個畫面才出現
+  const top = document.getElementById('totop')
+  const reach = () => { top.parentElement.hidden = scrollY < innerHeight * .6 }
+  addEventListener('scroll', reach, { passive: true }); reach()
+  top.addEventListener('click', () => scrollTo({ top: 0 }))
+
   const copy = document.getElementById('copy')
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(copy.dataset.copy); copy.textContent = '已複製' } catch { copy.textContent = '請手動選取' }

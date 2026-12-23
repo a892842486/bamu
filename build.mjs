@@ -69,7 +69,7 @@ const page = ({ title, desc, root = '', body, scripts = '', here = '' }) => `<!D
   <nav aria-label="主選單">
     <a href="${root}index.html#works">作品</a>
     <a href="${root}index.html#path">歷程</a>
-    <a href="${root}reading.html"${here === 'reading' ? ' aria-current="page"' : ''}>閱讀</a>
+    <a href="${here === 'reading' ? root + 'reading.html" aria-current="page' : 'index.html#reading'}">閱讀</a>
     <a href="#contact">聯絡</a>
     <button id="theme" type="button" aria-label="切換深色或淺色模式">${icon.moon}${icon.sun}</button>
   </nav>
@@ -85,6 +85,10 @@ ${body}
     <p><a href="${site.github}">github.com/a892842486</a></p>
   </div>
 </footer>
+<div class="corner" hidden>
+  ${here ? '' : `<button class="music" type="button" hidden>關掉音樂</button>`}
+  <button id="totop" type="button" aria-label="回到最上面" title="回到最上面"><svg viewBox="0 0 18 24" width="54" height="72" shape-rendering="crispEdges" aria-hidden="true"><g class="ears"><path fill="#f2d9bd" d="M4 1h4v10H4zM10 1h4v10h-4z"/><path fill="#d89991" d="M5 3h2v8H5zM11 3h2v8h-2z"/></g><path class="block" d="M1 9h16v1h1v13h-1v1H1v-1H0V10h1z"/><path class="arrow" d="M8 12h2v1h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v6H8v-6H7v1H6v1H4v-2h1v-1h1v-1h1v-1h1z"/></svg></button>
+</div>
 <script src="${root}site.js"></script>
 ${scripts}
 </body>
@@ -143,7 +147,7 @@ const home = page({
   <div id="stars">${works.main.map(w => `<a href="#${w.id}"><span>${esc(w.star)}</span></a>`).join('')}</div>
   <button id="door" type="button" hidden>E 開門</button>
   <p id="keys" hidden><kbd>←</kbd><kbd>→</kbd>移動小兔<kbd>↑</kbd>跳</p>
-  <button id="replay" type="button">停止動畫</button>
+  <div class="tools"><button class="music" data-text="1" type="button">音樂 關</button><button id="fx" type="button">音效 開</button><button id="replay" type="button">停止動畫</button></div>
 </section>
 
 <section class="wrap" id="works">
@@ -183,7 +187,7 @@ const home = page({
     <div class="books six">${notes.filter(n => n.featured).sort((a, b) => a.featured - b.featured).slice(0, 6).map(n => book(n)).join('')}</div>
   </div>
 </section>`,
-  scripts: '<script src="hero.js"></script>',
+  scripts: '<script src="sound.js"></script><script src="hero.js"></script>',
 })
 
 const years = [...new Set(notes.map(n => n.date.slice(0, 4)))]
@@ -218,7 +222,7 @@ rmSync('dist', { recursive: true, force: true })
 mkdirSync('dist/reading', { recursive: true })
 cpSync('static', 'dist', { recursive: true })
 cpSync(dir + 'images', 'dist/reading/images', { recursive: true })
-for (const f of ['style.css', 'site.js', 'hero.js', 'reading.js']) cpSync('src/' + f, 'dist/' + f)
+for (const f of ['style.css', 'site.js', 'sound.js', 'hero.js', 'reading.js']) cpSync('src/' + f, 'dist/' + f)
 writeFileSync('dist/index.html', home)
 writeFileSync('dist/reading.html', list)
 writeFileSync('dist/reading-index.js', 'window.NOTES=' + JSON.stringify(notes.map(n => n.body.replace(/\s+/g, ' ').toLowerCase())).replace(/</g, '\\u003c'))

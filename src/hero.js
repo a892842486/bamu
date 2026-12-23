@@ -110,6 +110,9 @@
   const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump' }
   const WALK = 8.4 // 小兔走到門口的秒數
   const rx = s => -18 + (goal + 18) * clamp(s / WALK)
+  // 第 i 顆星的位置，和小兔撿到它的時間
+  const at = i => goal * (i + .7) / 4.4, when = i => WALK * (at(i) + 18) / (goal + 18)
+  const foot = (a, b) => { if (Math.floor(a / Math.PI) !== Math.floor(b / Math.PI)) sound.fx('step') }
   function draw() {
     const p = night() ? P.n : P.d
     g.drawImage(back, 0, 0)
@@ -117,7 +120,6 @@
     for (let i = 0; i < 4; i++) { const a = (t * .35 + i / 4) % 1; g.globalAlpha = (1 - a) * .5; r(g, door + 50 + Math.sin(a * 6 + i) * 3 + a * 6, gy - 62 - a * 22, 3 + a * 4, 3 + a * 3, p.dust); g.globalAlpha = 1 }
     // 流星（第 9 秒）
     if (night() && t > 8.8 && t < 9.7) { const a = (t - 8.8) / .9; for (let i = 0; i < 9; i++) r(g, W * (.98 - a * .3) + i * 3, H * (.05 + a * .12) - i, 3, 1, i < 3 ? p.core : p.line) }
-    const at = i => goal * (i + .7) / 4.4, when = i => WALK * (at(i) + 18) / (goal + 18)
     // 連成星座
     const join = clamp((t - 8.3) / 1.2) * 3
     for (let i = 0; i < 3; i++) { const a = spots[i], b = spots[i + 1], m = clamp(join - i), n = Math.hypot(b.x - a.x, b.y - a.y) / 4; for (let k = 2; k < n - 1 && k / n < m; k++) r(g, a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n, 1, 1, p.line) }
@@ -147,7 +149,14 @@
   const stop = () => { cancelAnimationFrame(raf); raf = 0; label() }
   const end = () => { t = LEN; stop(); hint.hidden = false; draw() }
   function tick(now) {
-    t += Math.min(.05, (now - last) / 1000); last = now
+    const was = t
+    t += clamp((now - last) / 1000, 0, .05); last = Math.max(last, now)
+    if (hero.getBoundingClientRect().bottom > 0) {
+      const passed = s => was < s && t >= s
+      links.forEach((_, i) => { if (passed(when(i))) sound.fx('star', i) })
+      if (passed(9.5)) sound.fx('done')
+      if (t < WALK) foot(was * 9, t * 9)
+    }
     if (t >= LEN) return end()
     draw(); raf = requestAnimationFrame(tick)
   }
@@ -162,16 +171,16 @@
   function move(now) {
     // 第一格的時間可能比按鍵還早，不能讓 dt 變成負的
     const dt = clamp((now - last) / 1000, 0, .05); last = Math.max(last, now); t += dt
-    if (moving()) { dir = way() || dir; px = clamp(px + dir * 72 * dt, 0, W - 16); step += dt * 12; nudge -= dt }
-    if (vy || up) { up += vy * dt; vy -= 330 * dt; if (up <= 0) up = vy = 0 }
-    if (held.some(c => KEYS[c] === 'jump') && !up) vy = 112
+    if (moving()) { dir = way() || dir; px = clamp(px + dir * 72 * dt, 0, W - 16); if (!up) foot(step, step + dt * 12); step += dt * 12; nudge -= dt }
+    if (vy || up) { up += vy * dt; vy -= 330 * dt; if (up <= 0) { up = vy = 0; sound.fx('land') } }
+    if (held.some(c => KEYS[c] === 'jump') && !up) { vy = 112; sound.fx('jump') }
     swing = clamp(swing + (open ? 1 : -1) * dt * 5)
     draw()
     // 沒事做就停下來，不耗電
     game = moving() || up || vy || swing !== +open ? requestAnimationFrame(move) : 0
   }
   const wake = () => { if (!game) { last = performance.now(); game = requestAnimationFrame(move) } }
-  const toggleDoor = () => { open = !open; wake() }
+  const toggleDoor = () => { open = !open; sound.fx(open ? 'open' : 'close'); wake() }
   doorBtn.addEventListener('click', toggleDoor)
   let touched = false // 玩過小兔之後，空白鍵才拿來跳，平常留給捲動頁面
   addEventListener('keydown', e => {
