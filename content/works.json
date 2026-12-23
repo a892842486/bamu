@@ -74,15 +74,19 @@
       "date": "2026-12-20",
       "color": "#d9577f",
       "star": "日文練習",
-      "line": "為自己做的日文口說網站，練到日本真的會用到的對話。",
-      "points": ["逐句播放、整段播放、影子跟讀、調語速", "目前寫到第五課，還在增加"],
+      "line": "為自己做的日文口說網站，一課逛一間店，練到日本真的會用到的對話。",
+      "points": ["角色扮演：店員用日文語音問，先自己開口再對答案，記錄反應秒數",
+        "連勝打卡，漏掉的日子自動用午睡券補上",
+        "說一句撿一根紅蘿蔔，換 24 套衣服和 4 種動物",
+        "逐句播放、影子跟讀、調語速，目前寫到第五課"
+      ],
       "how": "Claude 寫程式骨幹，教材和 GPT 討論",
       "tags": ["HTML", "JavaScript", "AivisSpeech"],
       "url": "https://a892842486.github.io/jp-learning/",
       "open": "開始練習",
       "github": "https://github.com/a892842486/jp-learning",
       "image": "img/jp.webp",
-      "alt": "JP Learning 第一課，便利商店結帳的日文對話"
+      "alt": "JP Learning 首頁，穿和服的小兔走在五間像素商店的街上"
     }
   ],
   "small": [
@@ -92,13 +96,19 @@
       "kind": "小遊戲",
       "date": "2026-12-18",
       "color": "#5b6ee1",
-      "line": "帶小兔收集星星的像素小遊戲，也是這個網站開場動畫的主角。",
-      "how": "用 Codex 製作，我負責測試與調整",
+      "line": "佈置小屋和院子的像素小遊戲，小兔也是這個網站開場動畫的主角。",
+      "points": [
+        "撿星星換家具，單品、整套組合和七種色系自由搭配",
+        "院子佈置好，動物朋友會來作客、聊天、送紀念品",
+        "敲鈴鐺玩 30 秒接流星，累了可以看書或上床睡覺"
+      ],
+      "how": "第一版用 Codex，家園版用 Claude 改寫，我出想法、測試與調整",
+      "tags": ["JavaScript", "Canvas", "Web Audio"],
       "url": "https://a892842486.github.io/StarGame/",
       "open": "打開",
       "github": "https://github.com/a892842486/StarGame",
       "image": "img/star.webp",
-      "alt": "星星晚安的遊戲畫面，小兔站在小屋前的草地"
+      "alt": "星星晚安的遊戲畫面，夜晚的小屋院子裡，刺蝟和橘貓來找小兔作客"
     },
     {
       "id": "notes",
@@ -142,7 +152,7 @@
     { "date": "7 月", "name": "Bamu Portfolio", "text": "加上後台與閱讀筆記，開始用 GPT" },
     { "date": "10 月", "name": "Shared Notes", "text": "靜態網站與客製 CSS" },
     { "date": "11 月", "name": "日常手帖", "text": "React 加 Tauri，做到跨平台" },
-    { "date": "12 月 18 日", "name": "星星晚安", "text": "初次嘗試 Codex 做遊戲" },
+    { "date": "12 月 18 日", "name": "星星晚安", "text": "先用 Codex 做遊戲，再用 Claude 改版" },
     { "date": "12 月 20 日", "name": "JP Learning", "text": "Claude 搭配 GPT" },
     { "date": "12 月 21 日", "name": "Sunseed", "text": "全程用 Claude 開發" },
     { "date": "12 月 23 日", "name": "這個網站", "text": "我出想法和試玩，Claude 寫程式", "url": "https://github.com/a892842486/bamu" }
