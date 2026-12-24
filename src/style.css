@@ -39,7 +39,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #door{position:absolute;transform:translate(-50%,-100%);z-index:3;min-height:36px;padding:2px 12px;border:0;border-radius:8px;background:#fff8e6;color:#1b2540;font:700 15px var(--head);white-space:nowrap;box-shadow:0 3px 0 #1b254055}
 #keys{position:absolute;left:max(5vw,16px);bottom:14px;z-index:2;display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:8px;background:light-dark(#ffffffd9,#141c30cc);font-size:16px}
 kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px solid currentColor;border-radius:5px;font:700 14px/1 var(--head)}kbd:nth-of-type(3){margin-left:10px}
-@media(hover:none){#keys{display:none}}
+@media(hover:none){#keys{display:none}}#scene{touch-action:pan-y pinch-zoom}
+#taps{position:absolute;transform:translateY(-100%);z-index:2;margin:0;padding:3px 12px;border-radius:8px;background:#fff8e6;color:#1b2540;font:700 15px/1.7 var(--head);white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 #1b254055}
 .corner{position:fixed;right:clamp(16px,4.5vw,84px);bottom:clamp(16px,5vh,48px);z-index:5;display:flex;align-items:flex-end;gap:10px}
 .corner .music{background:var(--btn);color:var(--btnink)}
 #totop{padding:0;border:0;background:none;line-height:0;filter:drop-shadow(0 3px 0 #1b254040)}
@@ -117,7 +118,8 @@ dl{margin:0;display:grid;grid-template-columns:5em minmax(0,1fr)}dt,dd{margin:0;
 
 footer{background:var(--ground);color:#fff8e6}footer a{color:inherit}
 .grass{height:20px;background:repeating-linear-gradient(90deg,var(--ground) 0 8px,transparent 8px 20px,var(--ground) 20px 24px,transparent 24px 44px) 0 8px/100% 12px no-repeat,var(--grass)}
-footer .wrap{padding-block:40px 64px}
+footer .wrap{padding-block:40px 64px}.bye{display:none}
+@media(min-width:1100px){footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:40px;align-items:center}.letter .mail a{font-size:26px;overflow-wrap:normal}.bye{display:grid;gap:6px;margin:0;font-size:19px}.bye b{font:800 32px/1.3 var(--head)}}
 .letter{position:relative;display:grid;gap:12px;padding:clamp(26px,3.4vw,42px) clamp(20px,3.4vw,46px) clamp(24px,3vw,38px);background:#fffaf0;color:#1b2440;border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.22)}
 .letter::before{content:"";position:absolute;inset:0 0 auto;height:8px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(115deg,#d0493a 0 18px,#fffaf0 18px 30px,#4f7ea3 30px 48px,#fffaf0 48px 60px)}
 .letter h2,.letter p{margin:0}.letter h2{padding-right:96px}
@@ -133,7 +135,8 @@ footer .wrap{padding-block:40px 64px}
 @media(max-width:900px){.path{grid-template-columns:1fr}.path li{padding:0 0 24px 34px}.path li::before{top:0;bottom:0;left:6px;right:auto;width:4px;height:auto}.path li::after{top:4px}.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.work,.about{grid-template-columns:minmax(0,1fr)}.hi{max-width:380px}.js .pick:not([hidden]){display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px 20px;padding:18px 16px 6px}.tab{flex:0 0 132px;scroll-snap-align:center}}
 @media(max-width:760px){#keys{bottom:66px}}
-@media(max-width:699px){.hero{height:min(680px,calc(100svh - 68px))}.say{padding-top:28px}}
+@media(min-width:700px) and (max-width:999px){.say{max-width:41vw}}
+@media(max-width:699px){.hero{height:min(680px,calc(100svh - 68px))}.say{padding-top:24px}.say p{margin-top:12px}}
 @media(max-width:520px){.stamp{width:40px;padding:3px;top:17px}.stamp b{width:46px;height:46px;left:-30px;top:6px}.stamp b::after{left:6px;right:-20px;top:11px}#totop svg{width:60px;height:auto}.top{min-height:60px}.me{font-size:16px;gap:7px}.me img{width:26px;height:26px}.top nav a{padding:10px 5px;font-size:15px}.top nav a[href$="#path"]{display:none}.books:not(.six){grid-template-columns:repeat(2,minmax(0,1fr))}.six{gap:22px 14px}.six b{font-size:16px}.six time{display:none}.cover{border-radius:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dark{display:block!important}:root:not([data-theme=light]) .lite{display:none}:root:not([data-theme=light]) #theme svg:last-child{display:block}:root:not([data-theme=light]) #theme svg:first-child{display:none}}

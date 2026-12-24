@@ -82,7 +82,7 @@ ${body}
 </main>
 <footer id="contact">
   <div class="grass" aria-hidden="true"></div>
-  <div class="wrap"><div class="letter">
+  <div class="wrap"><p class="bye"><b>陳宏育 Bamu</b>後端、前端、全端工程師</p><div class="letter">
     <h2>聯絡我</h2>
     <div class="mail"><a href="mailto:${site.email}">${site.email}</a><button id="copy" type="button" data-copy="${site.email}">複製</button></div>
     <p><a href="${site.github}">github.com/a892842486</a></p>
@@ -153,6 +153,7 @@ const home = page({
   <div id="stars">${works.main.map(w => `<a href="#${w.id}"><span>${esc(w.star)}</span></a>`).join('')}</div>
   <button id="door" type="button" hidden>E 開門</button>
   <p id="keys" hidden><kbd>←</kbd><kbd>→</kbd>移動小兔<kbd>↑</kbd>跳</p>
+  <p id="taps" hidden>點地上走路，點我跳</p>
   <div class="tools"><button class="music" data-text="1" type="button">音樂 關</button><button id="fx" type="button">音效 開</button><button id="replay" type="button">停止動畫</button></div>
 </section>
 

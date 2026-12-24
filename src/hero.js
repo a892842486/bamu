@@ -1,15 +1,18 @@
 // 開場動畫（約 10 秒）：小兔走過草地撿起四顆星，每顆星升空變成一個作品。
-// 播完後可以用鍵盤操作小兔：左右鍵移動、上鍵跳，靠近門按 E 開關門。
+// 播完後可以操作小兔。鍵盤：左右鍵移動、上鍵跳，靠近門按 E 開關門。
+// 觸控：點地上或按著滑動，小兔會走過去；點小兔會跳；靠近門會出現開門按鈕。
 {
   const hero = document.querySelector('.hero'), cv = document.getElementById('scene'), g = cv.getContext('2d')
   const box = document.getElementById('stars'), links = [...box.children], btn = document.getElementById('replay')
-  const doorBtn = document.getElementById('door'), hint = document.getElementById('keys')
+  const doorBtn = document.getElementById('door'), hint = document.getElementById('keys'), tip = document.getElementById('taps')
+  const go = document.querySelector('.say .go'), finger = matchMedia('(hover: none)')
   const LEN = 10, calm = matchMedia('(prefers-reduced-motion: reduce)'), sysDark = matchMedia('(prefers-color-scheme: dark)')
   let W, H, U, gy, door, goal, spots, back, t = 0, raf = 0, last = 0
   // 操作小兔用的狀態：位置、離地高度、垂直速度、方向、腳步、門打開的程度
   let game = 0, px = 0, up = 0, vy = 0, dir = 1, step = 0, open = false, swing = 0
   let away = false // 小兔出門了（見 road.js），開場畫面就不畫牠
   let held = [], nudge = 0 // 按住的鍵（後按的在最後）；輕點一下至少會走的秒數
+  let aim = null, played = false // 手指要小兔走去的位置；有沒有用手指玩過
 
   const night = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : sysDark.matches
   const P = {
@@ -24,6 +27,9 @@
   const slim = () => hero.clientWidth < 700
 
   function layout() {
+    // 手機：星星排在按鈕下面，房子再排在星星下面，螢幕太矮就讓畫面長一點
+    const low = slim() ? go.getBoundingClientRect().bottom - hero.getBoundingClientRect().top : 0
+    hero.style.minHeight = low ? Math.ceil((low + 230) / .84) + 'px' : ''
     const w = hero.clientWidth, h = hero.clientHeight
     U = w < 700 ? 3 : Math.max(3, Math.round(h / 185))
     W = Math.ceil(w / U); H = Math.ceil(h / U)
@@ -33,7 +39,11 @@
     goal = door - 20
     px = t < LEN ? goal : clamp(px || goal, 0, W - 16)
     // 星座：寬螢幕在右側天空，手機在文字下方
-    const f = slim() ? [[.14, .45], [.39, .5], [.63, .43], [.86, .47]] : [[.55, .3], [.66, .16], [.79, .33], [.9, .19]]
+    let f = [[.55, .3], [.66, .16], [.79, .33], [.9, .19]]
+    if (slim()) {
+      f = [[.14, .45], [.39, .5], [.63, .43], [.86, .47]]
+      if (f.some(([, y]) => y * h < low + 24)) f = [[.14, 30], [.39, 38], [.63, 26], [.86, 22]].map(([x, y]) => [x, (low + y) / h])
+    }
     spots = f.map(([x, y]) => ({ x: Math.round(W * x), y: Math.round(H * y) }))
     links.forEach((a, i) => { a.style.paddingTop = 14 * U + 'px' })
     paintBack(); draw()
@@ -65,7 +75,7 @@
     const disc = (rad, col) => { for (let y = -rad; y <= rad; y++) { const w = Math.round(Math.sqrt(rad * rad - y * y)); r(c, mx - w, my + y, w * 2, 1, col) } }
     if (n) { disc(R + 7, '#273757'); disc(R + 3, '#34476a'); disc(R, '#f6d995'); r(c, mx - 6, my - 4, 4, 3, '#e4c27d'); r(c, mx + 2, my + 3, 5, 3, '#e4c27d'); r(c, mx + 3, my - 6, 2, 2, '#e4c27d') }
     else { disc(R + 5, '#c4e4e6'); disc(R, '#fff3bf')
-      for (const [x, y, w] of [[.62, .1, 34], [.08, .5, 30], [.93, .42, 40], [.3, .06, 22]]) { if (slim() && y < .2) continue; const a = W * x, b = H * y; r(c, a, b, w, 5, '#fff'); r(c, a + 5, b - 4, w * .5, 5, '#fff'); r(c, a + w * .45, b - 2, w * .35, 5, '#fff'); r(c, a + 2, b + 4, w - 4, 2, '#d6ebf2') } }
+      for (const [x, y, w] of [[.62, .1, 34], [.08, .5, 30], [.93, .42, 40], [.3, .06, 22]]) { if (slim() && (y < .2 || y > .45)) continue; const a = W * x, b = H * y; r(c, a, b, w, 5, '#fff'); r(c, a + 5, b - 4, w * .5, 5, '#fff'); r(c, a + w * .45, b - 2, w * .35, 5, '#fff'); r(c, a + 2, b + 4, w - 4, 2, '#d6ebf2') } }
     hills(c, gy - 14, H * 0.13, 38, 1, p.far); hills(c, gy - 7, H * 0.09, 24, 4, p.mid); hills(c, gy, H * 0.035, 17, 2, p.near)
     for (let i = 0; i < W / 17; i++) { const x = i * 17 + hash(i + 3) * 12; if (Math.abs(x - door - 20) > 50) tree(c, x, gy + 1, 4 + Math.floor(hash(i + 40) * 4), n ? '#2c4a4b' : '#5f9a72', n ? '#355654' : '#70aa7c') }
     r(c, 0, gy, W, H, p.field); r(c, 0, gy + (H - gy) * 0.6, W, H, p.front)
@@ -145,11 +155,13 @@
     else rabbit(px, gy + 12, step, !moving(), dir, Math.round(up))
     const near = !away && t >= LEN && Math.abs(px - door) < 26
     doorBtn.hidden = !near
-    if (near) { doorBtn.style.left = (door + 6) * U + 'px'; doorBtn.style.top = (gy - 25) * U + 'px'; doorBtn.textContent = open ? 'E 關門' : 'E 開門' }
+    if (near) { doorBtn.style.left = (door + 6) * U + 'px'; doorBtn.style.top = (gy - 25) * U + 'px'; doorBtn.textContent = (finger.matches ? '' : 'E ') + (open ? '關門' : '開門') }
+    tip.hidden = !finger.matches || played || away || t < LEN
+    if (!tip.hidden) { tip.style.right = Math.max(8, (W - px - 15) * U) + 'px'; tip.style.top = (gy - 16) * U + 'px' }
   }
 
   const label = () => { btn.textContent = raf ? '停止動畫' : '重播動畫' }
-  const way = () => { const k = held.findLast(c => KEYS[c] !== 'jump'); return k ? (KEYS[k] === 'right' ? 1 : -1) : 0 }
+  const way = () => { if (aim !== null) return Math.abs(aim - px) < 2 ? 0 : Math.sign(aim - px); const k = held.findLast(c => KEYS[c] !== 'jump'); return k ? (KEYS[k] === 'right' ? 1 : -1) : 0 }
   const moving = () => way() !== 0 || nudge > 0
   const stop = () => { cancelAnimationFrame(raf); raf = 0; label() }
   const end = () => { t = LEN; stop(); hint.hidden = false; draw() }
@@ -167,7 +179,7 @@
   }
   const play = () => {
     lane.reset?.()
-    cancelAnimationFrame(game); game = 0; held = []; nudge = 0
+    cancelAnimationFrame(game); game = 0; held = []; nudge = 0; aim = null
     px = goal; up = vy = swing = 0; dir = 1; open = false; hint.hidden = true
     t = 0; last = performance.now(); raf = requestAnimationFrame(tick); label()
   }
@@ -179,6 +191,7 @@
     // 第一格的時間可能比按鍵還早，不能讓 dt 變成負的
     const dt = clamp((now - last) / 1000, 0, .05); last = Math.max(last, now); t += dt
     if (moving()) { dir = way() || dir; px = clamp(px + dir * 72 * dt, 0, W - 16); if (!up) foot(step, step + dt * 12); step += dt * 12; nudge -= dt }
+    if (aim !== null && !way() && !press) aim = null
     if (vy || up) { up += vy * dt; vy -= 330 * dt; if (up <= 0) { up = vy = 0; sound.fx('land') } }
     if (held.some(c => KEYS[c] === 'jump') && !up) { vy = 112; sound.fx('jump') }
     swing = clamp(swing + (open ? 1 : -1) * dt * 5)
@@ -189,6 +202,29 @@
   const wake = () => { if (!game && !away) { last = performance.now(); game = requestAnimationFrame(move) } }
   const toggleDoor = () => { open = !open; sound.fx(open ? 'open' : 'close'); wake() }
   doorBtn.addEventListener('click', toggleDoor)
+  // 手指：先等一下再走，才不會在捲動頁面時誤動
+  let press = 0, from = 0
+  const jump = () => { if (!up) { vy = 112; sound.fx('jump') } wake() }
+  const walkTo = x => { lane.call?.(); aim = clamp(x / U - 8, 0, W - 16); nudge = 0; wake() }
+  const lift = () => { clearTimeout(press); press = 0 }
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || t < LEN || !e.isPrimary) return
+    from = e.offsetX
+    press = setTimeout(() => { press = -1; if (Math.abs(from / U - 8 - px) > 14) { played = true; walkTo(from) } }, 140)
+  })
+  cv.addEventListener('pointermove', e => {
+    if (!press || e.pointerType === 'mouse') return
+    if (press !== -1 && Math.abs(e.offsetX - from) < 10) return
+    clearTimeout(press); press = -1; played = true; walkTo(e.offsetX)
+  })
+  cv.addEventListener('pointerup', e => {
+    if (!press) return
+    const tap = press !== -1; lift()
+    if (tap) { played = true; if (Math.abs(e.offsetX / U - 8 - px) < 14 && e.offsetY > (gy - 20) * U) jump(); else walkTo(e.offsetX) }
+    else if (Math.abs(e.offsetX - from) >= 10) aim = null
+    wake()
+  })
+  cv.addEventListener('pointercancel', () => { lift(); aim = null })
   let touched = false // 玩過小兔之後，空白鍵才拿來跳，平常留給捲動頁面
   addEventListener('keydown', e => {
     if (t < LEN || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select,.pick')) return
@@ -196,7 +232,7 @@
     if (e.code === 'KeyE') { if (!doorBtn.hidden && !e.repeat) toggleDoor(); return }
     const k = KEYS[e.code]
     if (!k || (e.code === 'Space' && (!touched || e.target.closest('a,button')))) return
-    e.preventDefault(); touched = true
+    e.preventDefault(); touched = true; aim = null
     lane.call?.()
     if (e.repeat) return
     held = held.filter(c => c !== e.code).concat(e.code)
