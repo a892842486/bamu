@@ -27,7 +27,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 :root[data-theme=dark] #theme svg:last-child{display:block}:root[data-theme=dark] #theme svg:first-child{display:none}
 
 .hero{position:relative;height:min(680px,calc(84svh - 68px));min-height:540px;overflow:hidden;background:light-dark(#9dd3e8,#1c2844)}
-#scene{filter:saturate(.72);position:absolute;left:0;bottom:0;image-rendering:pixelated}
+#scene{position:absolute;left:0;bottom:0;image-rendering:pixelated}
 .hero .wrap{position:relative;z-index:1;pointer-events:none}
 .say{padding-top:clamp(28px,7vh,76px);max-width:500px;color:var(--say)}.say a{pointer-events:auto}
 .say .role{display:grid;gap:2px;margin-top:12px;font-weight:700;font-size:clamp(20px,2vw,25px);line-height:1.5}.say .role span{font-weight:400;font-size:clamp(17px,1.5vw,19px)}

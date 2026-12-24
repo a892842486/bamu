@@ -21,7 +21,16 @@
   }
   const ease = x => 1 - (1 - x) ** 3
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
-  const r = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)) }
+  // 顏色調柔（飽和度 0.72）。直接算進顏色裡，不用 CSS 濾鏡，手機畫起來輕很多
+  const soften = {}
+  const soft = col => soften[col] ??= col[0] !== '#' ? col : (() => {
+    const [a, b, c] = (col.length === 4 ? [1, 2, 3].map(i => col[i] + col[i]) : [1, 3, 5].map(i => col.slice(i, i + 2))).map(v => parseInt(v, 16))
+    const grey = .213 * a + .715 * b + .072 * c
+    return `rgb(${[a, b, c].map(v => Math.round(grey + (v - grey) * .72)).join()})`
+  })()
+  // 只有真的改變時才動到網頁元素，免得每一格都重新排版
+  const put = (el, key, v) => { if (el[`_${key}`] !== v) { el[`_${key}`] = v; if (key === 'text') el.textContent = v; else if (key === 'hidden') el.hidden = v; else el.style[key] = v } }
+  const r = (c, x, y, w, h, col) => { c.fillStyle = soft(col); c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)) }
   const hash = i => { const s = Math.sin(i * 127.1) * 43758.5; return s - Math.floor(s) }
 
   const slim = () => hero.clientWidth < 700
@@ -145,7 +154,7 @@
       const pop = (t - hit) / .5
       if (pop > 0 && pop < 1) for (let k = 0; k < 8; k++) r(g, x0 + Math.cos(k * .785) * pop * 14, y0 + Math.sin(k * .785) * pop * 14, 2, 2, k % 2 ? p.star : p.core)
       // 連結跟著星星走，所以星星本身隨時可以點
-      l.style.left = x * U + 'px'; l.style.top = (y - 7) * U + 'px'
+      put(l, 'left', x * U + 'px'); put(l, 'top', (y - 7) * U + 'px')
       l.classList.toggle('on', a === 1)
     })
     if (night()) for (let i = 0; i < 7; i++) if (Math.sin(t * 2.2 + i * 1.7) > -.2) r(g, hash(i + 70) * W + Math.sin(t * .8 + i) * 6, gy - 6 + hash(i + 20) * 24 + Math.cos(t + i) * 3, 2, 2, '#fff1a8')
@@ -154,10 +163,11 @@
     else if (t < LEN) rabbit(rx(t), gy + 12, t * 9, t >= WALK)
     else rabbit(px, gy + 12, step, !moving(), dir, Math.round(up))
     const near = !away && t >= LEN && Math.abs(px - door) < 26
-    doorBtn.hidden = !near
-    if (near) { doorBtn.style.left = (door + 6) * U + 'px'; doorBtn.style.top = (gy - 25) * U + 'px'; doorBtn.textContent = (finger.matches ? '' : 'E ') + (open ? '關門' : '開門') }
-    tip.hidden = !finger.matches || played || away || t < LEN
-    if (!tip.hidden) { tip.style.right = Math.max(8, (W - px - 15) * U) + 'px'; tip.style.top = (gy - 16) * U + 'px' }
+    put(doorBtn, 'hidden', !near)
+    if (near) { put(doorBtn, 'left', (door + 6) * U + 'px'); put(doorBtn, 'top', (gy - 25) * U + 'px'); put(doorBtn, 'text', (finger.matches ? '' : 'E ') + (open ? '關門' : '開門')) }
+    const show = finger.matches && !played && !away && t >= LEN
+    put(tip, 'hidden', !show)
+    if (show) { put(tip, 'right', Math.max(8, (W - px - 15) * U) + 'px'); put(tip, 'top', (gy - 16) * U + 'px') }
   }
 
   const label = () => { btn.textContent = raf ? '停止動畫' : '重播動畫' }
@@ -186,14 +196,15 @@
   btn.addEventListener('click', e => { if (e.detail) btn.blur(); if (raf) end(); else play() })
 
   // ── 操作小兔 ──
+  const GRAVITY = 520, TOP = 44 // 落下的速度；連續點擊時最高跳到的高度
   function move(now) {
     if (away) { game = 0; return }
     // 第一格的時間可能比按鍵還早，不能讓 dt 變成負的
     const dt = clamp((now - last) / 1000, 0, .05); last = Math.max(last, now); t += dt
     if (moving()) { dir = way() || dir; px = clamp(px + dir * 72 * dt, 0, W - 16); if (!up) foot(step, step + dt * 12); step += dt * 12; nudge -= dt }
     if (aim !== null && !way() && !press) aim = null
-    if (vy || up) { up += vy * dt; vy -= 330 * dt; if (up <= 0) { up = vy = 0; sound.fx('land') } }
-    if (held.some(c => KEYS[c] === 'jump') && !up) { vy = 112; sound.fx('jump') }
+    if (vy || up) { up += vy * dt; vy -= GRAVITY * dt; if (up <= 0) { up = vy = 0; sound.fx('land') } }
+    if (held.some(c => KEYS[c] === 'jump') && !up) { vy = 140; sound.fx('jump') }
     swing = clamp(swing + (open ? 1 : -1) * dt * 5)
     draw()
     // 沒事做就停下來，不耗電
@@ -203,14 +214,25 @@
   const toggleDoor = () => { open = !open; sound.fx(open ? 'open' : 'close'); wake() }
   doorBtn.addEventListener('click', toggleDoor)
   // 手指：短短點一下是跳，按住或左右滑是走路。上下滑會變成捲動頁面，這時什麼都不做
-  let press = 0, from = 0
-  const jump = () => { lane.call?.(); if (!up) { vy = 112; sound.fx('jump') } wake() }
+  let press = 0, from = 0, hopped = -1e4 // hopped：上次跳的時間
+  let tapped = false // 這一下已經跳過了
+  // 在空中再點一下，會從現在的高度再跳一次，所以每一下都有反應
+  const jump = () => {
+    lane.call?.(); played = true; hopped = performance.now()
+    vy = up ? Math.min(118, Math.sqrt(2 * GRAVITY * Math.max(4, TOP - up))) : 140
+    sound.fx('jump'); wake()
+  }
   const walkTo = x => { played = true; lane.call?.(); aim = clamp(x / U - 8, 0, W - 16); nudge = 0; wake() }
   const lift = () => { clearTimeout(press); press = 0; aim = null }
   cv.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' || t < LEN || !e.isPrimary) return
+    if (e.pointerType === 'mouse' || t < LEN) return
+    if (!e.isPrimary) return jump() // 一指走路、另一指點一下跳，或兩手輪流點
     from = e.offsetX
+    // 正在連續跳的時候，手指一碰到就跳；第一下等放開才跳，才不會和捲動頁面搞混
+    const quick = performance.now() - hopped < 900
+    if (quick) jump()
     clearTimeout(press); press = setTimeout(() => { press = -1; walkTo(from) }, 260)
+    tapped = quick
   })
   cv.addEventListener('pointermove', e => {
     if (!press || !e.isPrimary || press !== -1 && Math.abs(e.offsetX - from) < 14) return
@@ -218,9 +240,9 @@
   })
   cv.addEventListener('pointerup', e => {
     if (!press || !e.isPrimary) return
-    const tap = press !== -1
+    const tap = press !== -1 && !tapped
     lift()
-    if (tap) { played = true; jump() }
+    if (tap) jump()
   })
   cv.addEventListener('pointercancel', lift)
   let touched = false // 玩過小兔之後，空白鍵才拿來跳，平常留給捲動頁面
