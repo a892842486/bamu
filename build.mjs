@@ -153,7 +153,7 @@ const home = page({
   <div id="stars">${works.main.map(w => `<a href="#${w.id}"><span>${esc(w.star)}</span></a>`).join('')}</div>
   <button id="door" type="button" hidden>E 開門</button>
   <p id="keys" hidden><kbd>←</kbd><kbd>→</kbd>移動小兔<kbd>↑</kbd>跳</p>
-  <p id="taps" hidden>點一下跳，按住滑動走路</p>
+  <p id="taps" hidden>點一下跳，左右滑走路</p>
   <div class="tools"><button class="music" data-text="1" type="button">音樂 關</button><button id="fx" type="button">音效 開</button><button id="replay" type="button">停止動畫</button></div>
 </section>
 

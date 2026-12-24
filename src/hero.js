@@ -1,6 +1,6 @@
 // 開場動畫（約 10 秒）：小兔走過草地撿起四顆星，每顆星升空變成一個作品。
 // 播完後可以操作小兔。鍵盤：左右鍵移動、上鍵跳，靠近門按 E 開關門。
-// 觸控：點一下空白處會跳；按住或左右滑，小兔會往手指走；靠近門會出現開門按鈕。
+// 觸控：點一下空白處會跳；往左或往右滑（斜的也算）會一直走到放開；靠近門會出現開門按鈕。
 {
   const hero = document.querySelector('.hero'), cv = document.getElementById('scene'), g = cv.getContext('2d')
   const box = document.getElementById('stars'), links = [...box.children], btn = document.getElementById('replay')
@@ -12,6 +12,7 @@
   let game = 0, px = 0, up = 0, vy = 0, dir = 1, step = 0, open = false, swing = 0
   let away = false // 小兔出門了（見 road.js），開場畫面就不畫牠
   let held = [], nudge = 0 // 按住的鍵（後按的在最後）；輕點一下至少會走的秒數
+  let steer = 0 // 手指滑動的方向，-1 往左、1 往右
   let aim = null, played = false // 手指要小兔走去的位置；有沒有用手指玩過
 
   const night = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : sysDark.matches
@@ -171,7 +172,7 @@
   }
 
   const label = () => { btn.textContent = raf ? '停止動畫' : '重播動畫' }
-  const way = () => { if (aim !== null) return Math.abs(aim - px) < 2 ? 0 : Math.sign(aim - px); const k = held.findLast(c => KEYS[c] !== 'jump'); return k ? (KEYS[k] === 'right' ? 1 : -1) : 0 }
+  const way = () => { if (steer) return steer; if (aim !== null) return Math.abs(aim - px) < 2 ? 0 : Math.sign(aim - px); const k = held.findLast(c => KEYS[c] !== 'jump'); return k ? (KEYS[k] === 'right' ? 1 : -1) : 0 }
   const moving = () => way() !== 0 || nudge > 0
   const stop = () => { cancelAnimationFrame(raf); raf = 0; label() }
   const end = () => { t = LEN; stop(); hint.hidden = false; draw() }
@@ -189,7 +190,7 @@
   }
   const play = () => {
     lane.reset?.()
-    cancelAnimationFrame(game); game = 0; held = []; nudge = 0; aim = null
+    cancelAnimationFrame(game); game = 0; held = []; nudge = 0; steer = 0; aim = null
     px = goal; up = vy = swing = 0; dir = 1; open = false; hint.hidden = true
     t = 0; last = performance.now(); raf = requestAnimationFrame(tick); label()
   }
@@ -214,8 +215,8 @@
   const wake = () => { if (!game && !away) { last = performance.now(); game = requestAnimationFrame(move) } }
   const toggleDoor = () => { open = !open; sound.fx(open ? 'open' : 'close'); wake() }
   doorBtn.addEventListener('click', toggleDoor)
-  // 手指：短短點一下是跳，按住或左右滑是走路。上下滑會變成捲動頁面，這時什麼都不做
-  let press = 0, from = 0, hopped = -1e4 // hopped：上次跳的時間
+  // 手指：短短點一下是跳，左右滑或按住是走路。幾乎垂直的滑動才是捲動頁面，這時什麼都不做
+  let press = 0, from = 0, fromY = 0, far = 0, hopped = -1e4 // hopped：上次跳的時間
   let tapped = false // 這一下已經跳過了
   // 在空中再點一下，會從現在的高度再跳一次，所以每一下都有反應
   const jump = () => {
@@ -224,26 +225,37 @@
     sound.fx('jump'); wake()
   }
   const walkTo = x => { played = true; lane.call?.(); aim = clamp(x / U - 8, 0, W - 16); nudge = 0; wake() }
-  const lift = () => { clearTimeout(press); press = 0; aim = null }
+  const lift = () => { clearTimeout(press); press = 0; aim = null; steer = 0 }
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' || t < LEN) return
     if (!e.isPrimary) return jump() // 一指走路、另一指點一下跳，或兩手輪流點
-    from = e.offsetX
+    from = far = e.clientX; fromY = e.clientY
     // 正在連續跳的時候，手指一碰到就跳；第一下等放開才跳，才不會和捲動頁面搞混
     const quick = performance.now() - hopped < 900
     if (quick) jump()
-    clearTimeout(press); press = setTimeout(() => { press = -1; walkTo(from) }, 260)
+    clearTimeout(press); press = setTimeout(() => { press = -1; walkTo(from - cv.getBoundingClientRect().left) }, 260)
     tapped = quick
   })
-  cv.addEventListener('pointermove', e => {
-    if (!press || !e.isPrimary || press !== -1 && Math.abs(e.offsetX - from) < 14) return
-    clearTimeout(press); press = -1; walkTo(e.offsetX)
-  })
+  cv.addEventListener('touchmove', e => {
+    if (!press) return
+    const { clientX: x, clientY: y } = e.targetTouches[0], dx = Math.abs(x - from), dy = Math.abs(y - fromY)
+    // 第一次移動就要決定：離垂直不到約 25 度就讓頁面捲動，其他都算左右
+    if (press !== -1 && dx < dy * .45) return lift()
+    if (e.cancelable) e.preventDefault()
+    if (!steer && dx < 8) return
+    const to = Math.sign(x - far)
+    if (!steer) steer = Math.sign(x - from)
+    else if (to === steer) far = x
+    else if (Math.abs(x - far) > 12) { steer = to; far = x } // 沒放開就往回滑：立刻轉身
+    else return
+    if (press !== -1 || aim !== null) { clearTimeout(press); press = -1; aim = null; played = true; far = x; lane.call?.() }
+    nudge = .12; wake()
+  }, { passive: false })
   cv.addEventListener('pointerup', e => {
     if (!press || !e.isPrimary) return
     const tap = press !== -1 && !tapped
     lift()
-    if (tap) jump()
+    if (tap) jump(); else wake()
   })
   cv.addEventListener('pointercancel', lift)
   let touched = false // 玩過小兔之後，空白鍵才拿來跳，平常留給捲動頁面
