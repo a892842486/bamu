@@ -71,7 +71,7 @@
     r(c, 0, gy, W, H, p.field); r(c, 0, gy + (H - gy) * 0.6, W, H, p.front)
     for (let x = 0; x < W; x += 3) if (hash(x) > .5) { r(c, x, gy - 1, 1, 1, p.field); r(c, x, gy + (H - gy) * .6 - 1, 2, 1, p.front) }
     // 有小路的時候，門前的路往右延伸，再轉彎往下
-    const lx = lane.on.matches ? Math.round(lane.x() / U) : 0, hw = Math.round(20 / U), far = lx ? lx + hw : door + 12
+    const lx = lane.on.matches ? Math.round(lane.x() / U) : 0, hw = Math.round(13 / U), far = lx ? lx + hw : door + 12
     if (lx) { r(c, lx - hw, gy + 9, hw * 2, H, p.path); r(c, lx - hw, gy + 15, 1, H, p.path2); r(c, lx + hw - 1, gy + 11, 1, H, p.path2) }
     r(c, 0, gy + 9, far, 4, p.path); r(c, 0, gy + 12, lx ? lx - hw : door + 4, 3, p.path2)
     for (let x = 3; x < (lx ? lx - hw : door); x += 9) r(c, x + hash(x) * 5, gy + 10, 3, 1, p.path2)

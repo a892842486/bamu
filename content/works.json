@@ -105,7 +105,7 @@
       "how": "第一版用 Codex，家園版用 Claude 改寫，我出想法、測試與調整",
       "tags": ["JavaScript", "Canvas", "Web Audio"],
       "url": "https://a892842486.github.io/StarGame/",
-      "open": "打開",
+      "open": "開始玩",
       "github": "https://github.com/a892842486/StarGame",
       "image": "img/star.webp",
       "alt": "星星晚安的遊戲畫面，夜晚的小屋院子裡，刺蝟和橘貓來找小兔作客"
@@ -119,7 +119,7 @@
       "line": "整理程式、Linux 與工具筆記的網站，配色和版面自己客製。",
       "how": "MkDocs Material 主題，自訂 CSS",
       "url": "https://a892842486.github.io/shared-notes/",
-      "open": "打開",
+      "open": "看筆記",
       "github": "https://github.com/a892842486/shared-notes",
       "image": "img/notes-light.webp",
       "imageDark": "img/notes-dark.webp",

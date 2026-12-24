@@ -75,21 +75,27 @@
     }
   }
 
-  // 放大看：從小影片目前的時間接著播
+  // 放大看：影片從目前的時間接著播，圖片就放大目前這一張（有深淺兩張時是看得到的那張）
   const big = document.getElementById('big')
   if (big) {
-    const film = big.querySelector('video')
+    const film = big.querySelector('video'), photo = big.querySelector('img')
     let from = null, wasPlaying = false
     const show = shot => {
       from = shot.querySelector('video')
-      wasPlaying = !from.paused
-      from.pause()
+      film.hidden = !from; photo.hidden = !!from
+      wasPlaying = !!from && !from.paused
       document.getElementById('bigname').textContent = shot.querySelector('.zoom').dataset.name
-      film.poster = from.poster
-      film.src = from.currentSrc || from.src
-      film.currentTime = from.currentTime
+      if (from) {
+        from.pause()
+        film.poster = from.poster
+        film.src = from.currentSrc || from.src
+        film.currentTime = from.currentTime
+      } else {
+        const now = [...shot.querySelectorAll('img')].find(m => m.offsetWidth)
+        photo.src = now.src; photo.alt = now.alt
+      }
       big.showModal()
-      film.play().catch(() => {})
+      if (from) film.play().catch(() => {})
     }
     for (const b of document.querySelectorAll('.zoom')) b.addEventListener('click', () => show(b.closest('.shot')))
     // 沒有線上網站可開的作品，點影片就放大

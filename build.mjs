@@ -107,7 +107,7 @@ const pic = w => w.imageDark
 const shot = w => `<div class="shot">
     <a href="${w.url}"${w.video && w.url === w.github ? ' data-zoom' : ''} aria-label="${esc(w.name)}：${esc(w.open)}">${w.video
       ? `<video src="${w.video}" poster="${w.image}" width="1280" height="800" muted loop playsinline preload="none" aria-label="${esc(w.alt)}"></video>` : pic(w)}</a>
-    ${w.video ? `<div class="ctl"><button class="play" type="button">播放示範</button><button class="zoom" type="button" data-name="${esc(w.name)}">放大看</button></div>` : ''}
+    <div class="ctl">${w.video ? '<button class="play" type="button">播放示範</button>' : ''}<button class="zoom" type="button" data-name="${esc(w.name)}">放大看</button></div>
   </div>`
 
 // 作品區：主舞台一次放一件，上面的選單切換
@@ -145,7 +145,8 @@ const home = page({
   <div class="wrap">
     <div class="say">
       <h1>陳宏育 Bamu</h1>
-      <p>自學寫網站、App 和小工具。<br>做好的作品都在這裡，點開就能用。</p>
+      <p class="role">網站與應用程式開發<span>Ruby on Rails、React、TypeScript</span></p>
+      <p>從手寫的 Rails 電商網站，到跨平台 App 和 Chrome 擴充功能，大多能直接打開試用。</p>
       <p class="go"><a class="btn" href="#works">看作品</a><a class="btn ghost" href="${site.github}">GitHub</a></p>
     </div>
   </div>
@@ -160,7 +161,7 @@ const home = page({
   <div class="head"><h2>作品</h2><p class="turn" hidden><button id="prev" type="button" aria-label="上一件作品">${icon.left}</button><span id="nth" role="status"></span><button id="next" type="button" aria-label="下一件作品">${icon.right}</button></p></div>
   <div class="pick" role="group" aria-label="選擇作品" hidden>${all.map(tab).join('\n')}</div>
   <div class="stage">${all.map(work).join('\n')}</div>
-  <dialog id="big" aria-labelledby="bigname"><div class="bar"><b id="bigname"></b><button id="bigclose" type="button">關閉</button></div><video controls muted loop playsinline preload="none"></video></dialog>
+  <dialog id="big" aria-labelledby="bigname"><div class="bar"><b id="bigname"></b><button id="bigclose" type="button">關閉</button></div><video controls muted loop playsinline preload="none"></video><img alt="" hidden></dialog>
 </section>
 
 <div class="edge" data-scene="trip" aria-hidden="true"></div>
@@ -179,6 +180,7 @@ const home = page({
     <h2>關於我</h2>
     <p>義守大學材料系畢業，之後自學程式。先用 Ruby on Rails 手寫打底，現在主要用 Claude 和 Codex 開發，自己負責規劃、測試和除錯。</p>
     <dl>
+      <dt>職務方向</dt><dd>後端、前端、全端工程師</dd>
       <dt>語言</dt><dd>Ruby、JavaScript、TypeScript、Python</dd>
       <dt>框架</dt><dd>Ruby on Rails、React、Tailwind CSS、Tauri</dd>
       <dt>AI 工具</dt><dd>Claude、Codex、ChatGPT</dd>

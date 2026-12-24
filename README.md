@@ -1,8 +1,10 @@
 # 陳宏育 Bamu｜個人作品集
 
-靜態網站，沒有資料庫，也不需要安裝套件。推到 `main` 後，GitHub Actions 會自動產生網頁並放上 GitHub Pages。
+**[打開網站](https://a892842486.github.io/bamu/)**
 
-第一次使用：到儲存庫的 Settings → Pages，把 Source 改成 **GitHub Actions**。
+純 HTML、CSS、JavaScript 的靜態網站，沒有使用套件。推到 `main` 後，GitHub Actions 會自動部署到 GitHub Pages。由作者提出想法與試玩，Claude 撰寫程式。
+
+以下是更新網站的方法。
 
 ## 新增閱讀筆記
 

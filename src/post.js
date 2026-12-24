@@ -1,6 +1,6 @@
 // 寄信：小兔把信投進信箱，信就飛到「聯絡我」的信紙上，貼上郵票、蓋上郵戳。
 {
-  const U = 3, card = document.querySelector('.letter'), stamp = card.querySelector('.stamp')
+  const U = 3, R = 2, card = document.querySelector('.letter'), stamp = card.querySelector('.stamp')
   const post = document.createElement('canvas'), g = post.getContext('2d')
   post.id = 'post'; post.width = 22; post.height = 28; post.setAttribute('aria-hidden', 'true'); document.body.append(post)
   const fly = document.createElement('i')
@@ -15,12 +15,12 @@
   function draw() {
     post.hidden = !lane.on.matches
     if (post.hidden) return
-    post.style.left = lane.x() - 32 * U + 'px'; post.style.top = lane.dock() - 27 * U + 'px'
+    post.style.left = lane.x() - 32 * R + 'px'; post.style.top = lane.dock() - 27 * R + 'px'
     g.clearRect(0, 0, 22, 28); g.fillStyle = 'rgba(10,30,20,.3)'; g.fillRect(3, 27, 12, 1)
     lane.box(g, 2, 26, lane.sent)
   }
   const from = () => { // 信從哪裡飛出來
-    if (lane.on.matches) return [lane.x() - 84, lane.dock() - 60]
+    if (lane.on.matches) return [lane.x() - 60, lane.dock() - 44]
     const e = document.querySelector('[data-scene=mail]').getBoundingClientRect()
     return [(Math.round(Math.ceil(e.width / U) * .6) + 28) * U, e.top + scrollY + 36]
   }

@@ -1,7 +1,8 @@
 // 區塊之間的像素風景。窄螢幕：小兔在風景裡跟著捲動走；寬螢幕：小兔走右邊的小路（road.js），這裡只畫沿路的景色。
 // 不捲就不動，也不耗電。
 {
-  const U = 3, H = 34, GY = 28 // 一格 3px；風景高 34 格，地面在第 28 格
+  let U = 3 // 一格幾 px：窄螢幕 3，寬螢幕 2（小一點，讓作品當主角）
+  const H = 34, GY = 28 // 風景高 34 格，地面在第 28 格
   const calm = lane.calm, sysDark = matchMedia('(prefers-color-scheme: dark)')
   const night = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : sysDark.matches
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
@@ -63,8 +64,8 @@
       back(c, W, p) {
         for (let x = 0; x < W; x += 6) r(c, x, GY - 1, 3, 2, p.wood2)
         r(c, 0, GY - 2, W, 1, '#8b93a3')
-        if (W > 200) { stand(c, W * .055, PENCIL); stand(c, W * .055 + 7, PENCIL.slice(4)); tree(c, W * .74, GY - 1, 5, p); tree(c, W * .96, GY - 1, 6, p) }
-        const x = Math.round(W * (W > 200 ? .84 : .74))
+        if (W > 200) { stand(c, W * .055, PENCIL); stand(c, W * .055 + 7, PENCIL.slice(4)) }
+        const x = Math.round(W * (W > 200 ? .92 : .74))
         art(c, x, GY - 2 - ROBOT.length, ROBOT)
       },
       live(c, W, p, k) {
@@ -77,35 +78,29 @@
       back(c, W, p) {
         stand(c, W * .07, DESK)
         if (W < 200) return
-        stand(c, W * .4, FLAG); stand(c, W * .44, SHOE); stand(c, W * .475, SHOE); stand(c, W * .7, ZEN)
-        for (const f of [.22, .29, .56, .62, .79, .84]) flower(c, W * f, GY, [p.bloom, p.pale, p.star][Math.round(f * 100) % 3], p)
-        tree(c, W * .95, GY, 6, p); tree(c, W * .9, GY, 4, p)
+        stand(c, W * .5, FLAG); stand(c, W * .5 + 14, SHOE); stand(c, W * .5 + 27, SHOE); stand(c, W * .93, ZEN)
       },
-      live(c, W, p, k) { // 蝴蝶
-        const x = W * (.66 - .28 * k), y = 9 + Math.sin(k * 14) * 4, o = Math.sin(k * 60) > 0 ? 3 : 2
-        r(c, x - o, y - 1, o, 3, '#e8895f'); r(c, x + 1, y - 1, o, 3, '#e8895f'); r(c, x, y - 1, 1, 4, '#45364c')
-      } },
+      live() {},
+    },
     books: { from: .02, to: .5, // 閱讀：書本排成的籬笆、書堆、檯燈
       back(c, W, p) {
-        const x = Math.round(W * .66), col = ['#a24f55', '#4f7ea3', '#d9a441', '#5d9c59', '#7a6aa8', '#e8895f']
+        const x = Math.round(W * (W > 200 ? .94 : .66)), col = ['#a24f55', '#4f7ea3', '#d9a441', '#5d9c59', '#7a6aa8', '#e8895f']
         if (W > 200) {
           let a = Math.round(W * .06)
-          for (let i = 0; i < 17; i++) { const w = 4 + Math.floor(hash(i + 3) * 3), h = 10 + Math.floor(hash(i + 20) * 6); r(c, a, GY + 1 - h, w, h, col[i % 6]); r(c, a, GY + 3 - h, w, 1, 'rgba(255,255,255,.55)'); r(c, a, GY - 2, w, 1, 'rgba(255,255,255,.35)'); a += w + (i % 6 === 5 ? 5 : 0) }
+          for (let i = 0; i < 12; i++) { const w = 4 + Math.floor(hash(i + 3) * 3), h = 10 + Math.floor(hash(i + 20) * 6); r(c, a, GY + 1 - h, w, h, col[i % 6]); r(c, a, GY + 3 - h, w, 1, 'rgba(255,255,255,.55)'); r(c, a, GY - 2, w, 1, 'rgba(255,255,255,.35)'); a += w + (i % 6 === 5 ? 5 : 0) }
           stand(c, x - 16, LAMP)
-          books(c, x + 36, GY + 1, [[0, 20, '#5b6ee1'], [1, 18, '#e8895f']]); tree(c, W * .93, GY, 6, p)
         }
         books(c, x, GY + 1, [[0, 26, '#a24f55'], [2, 22, '#4f7ea3'], [-1, 24, '#d9a441'], [3, 19, '#5d9c59']])
         r(c, x + 9, GY - 18, 7, 3, '#fff8e6'); r(c, x + 17, GY - 18, 7, 3, '#fff8e6'); r(c, x + 16, GY - 17, 1, 3, '#b98a5e'); r(c, x + 10, GY - 17, 5, 1, '#c9bda5'); r(c, x + 18, GY - 17, 5, 1, '#c9bda5')
-        flower(c, W * .42, GY, p.bloom, p); flower(c, W * .5, GY, p.pale, p)
+        if (W < 200) flower(c, W * .5, GY, p.pale, p)
       } },
     mail: { from: .06, to: .6, letter: true, // 聯絡我：開著信封的花、紙飛機。窄螢幕信箱在這裡，寬螢幕在信紙旁邊（post.js）
       back(c, W, p) {
         if (W < 200) { mailFlower(c, W * .2, 8, p); return }
-        ;[[.08, 9], [.115, 13], [.15, 8], [.44, 8], [.475, 12], [.72, 9], [.755, 14], [.79, 10]].forEach(([f, h]) => mailFlower(c, W * f, h, p))
-        tree(c, W * .9, GY, 5, p); tree(c, W * .96, GY, 6, p)
+        ;[[.06, 9], [.085, 13], [.11, 8]].forEach(([f, h]) => mailFlower(c, W * f, h, p))
       },
       live(c, W, p, k) {
-        if (lane.on.matches) return art(c, W * (.2 + .42 * k), Math.round(10 - Math.sin(k * 3.1) * 8), PLANE)
+        if (lane.on.matches) return art(c, W * (.2 + .68 * k), Math.round(10 - Math.sin(k * 3.1) * 8), PLANE)
         lane.box(c, Math.round(W * .6) + 26, GY, k === 1)
         lane.deliver?.(k === 1)
       } },
@@ -118,6 +113,7 @@
     let W, wide, back
     e.paint = () => {
       const p = night() ? P.n : P.d, h = sc ? H : 24
+      U = lane.on.matches ? 2 : 3
       W = Math.ceil(el.clientWidth / U); wide = lane.on.matches ? Math.min(W, Math.round((document.getElementById('works').getBoundingClientRect().right) / U)) : W; back = document.createElement('canvas')
       cv.width = back.width = W; cv.height = back.height = h; cv.style.width = W * U + 'px'; cv.style.height = h * U + 'px'
       const c = back.getContext('2d')
@@ -126,8 +122,8 @@
           const d = 16 + Math.round(2 * Math.sin(x / 13) + 1.5 * Math.sin(x / 5 + 2)) + (hash(Math.floor(x / 2)) > .7 ? 1 : 0)
           r(c, x, 0, 1, d, p.soil); r(c, x, d - 2, 1, 2, p.soil2); r(c, x, 0, 1, 2 + Math.floor(hash(Math.floor(x / 3) + 50) * 3), p.turf); r(c, x, 0, 1, 1, p.turf2)
         }
-        const gap = W < 200 ? 21 : 27
-        for (let i = 0; i < W / gap; i++) {
+        const gap = W < 200 ? 21 : wide / 6 // 一件作品埋一樣，不重複
+        for (let i = 0; i < 6; i++) {
           const x = 7 + i * gap + hash(i + 9) * 8
           art(c, x, 5, TREASURE[i % 6]); r(c, x + 13, 5 + hash(i) * 6, 3, 2, p.stone); r(c, x + 10, 12, 2, 1, p.stone)
         }
@@ -137,11 +133,11 @@
       el.style.backgroundColor = bgOf(el.previousElementSibling)
       sc.back(c, wide, p)
       for (let x = 0; x < W; x++) r(c, x, GY + (hash(Math.floor(x / 4) + name.length * 40) > .55 ? 0 : 1), 1, H, ground)
-      for (let i = 0; i < W / 11; i++) { const x = hash(i + 300 + name.length) * W; r(c, x, GY, 3, 1, p.tuft); r(c, x + 1, GY - 1, 1, 1, p.tuft) }
+      for (let i = 0; i < W / (W < 200 ? 11 : 26); i++) { const x = hash(i + 300 + name.length) * W; r(c, x, GY, 3, 1, p.tuft); r(c, x + 1, GY - 1, 1, 1, p.tuft) }
       e.last = -1; e.draw()
     }
     e.draw = () => {
-      if (!sc) return
+      if (!sc || !back) return // 還沒畫好底圖就先捲動了
       const vh = innerHeight, y = el.getBoundingClientRect().top + scrollY, max = document.documentElement.scrollHeight - vh
       const s1 = Math.min(y - vh * .35, max - 8), s0 = Math.min(y - vh * .92, s1 - 120)
       const k = calm.matches ? 1 : clamp((scrollY - s0) / (s1 - s0))
