@@ -64,8 +64,9 @@
       "url": "https://github.com/a892842486/sunseed/releases/latest",
       "open": "下載擴充功能",
       "github": "https://github.com/a892842486/sunseed",
+      "video": "img/sunseed.mp4",
       "image": "img/sunseed.webp",
-      "alt": "Sunseed 偵測到網頁影片，顯示 1080p 與下載按鈕"
+      "alt": "用 Sunseed 下載兔兔撿星星短片：選畫質、按下載、完成"
     },
     {
       "id": "jp",
