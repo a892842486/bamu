@@ -1,6 +1,6 @@
 // 開場動畫（約 10 秒）：小兔走過草地撿起四顆星，每顆星升空變成一個作品。
 // 播完後可以操作小兔。鍵盤：左右鍵移動、上鍵跳，靠近門按 E 開關門。
-// 觸控：點地上或按著滑動，小兔會走過去；點小兔會跳；靠近門會出現開門按鈕。
+// 觸控：點一下空白處會跳；按住或左右滑，小兔會往手指走；靠近門會出現開門按鈕。
 {
   const hero = document.querySelector('.hero'), cv = document.getElementById('scene'), g = cv.getContext('2d')
   const box = document.getElementById('stars'), links = [...box.children], btn = document.getElementById('replay')
@@ -202,29 +202,27 @@
   const wake = () => { if (!game && !away) { last = performance.now(); game = requestAnimationFrame(move) } }
   const toggleDoor = () => { open = !open; sound.fx(open ? 'open' : 'close'); wake() }
   doorBtn.addEventListener('click', toggleDoor)
-  // 手指：先等一下再走，才不會在捲動頁面時誤動
+  // 手指：短短點一下是跳，按住或左右滑是走路。上下滑會變成捲動頁面，這時什麼都不做
   let press = 0, from = 0
-  const jump = () => { if (!up) { vy = 112; sound.fx('jump') } wake() }
-  const walkTo = x => { lane.call?.(); aim = clamp(x / U - 8, 0, W - 16); nudge = 0; wake() }
-  const lift = () => { clearTimeout(press); press = 0 }
+  const jump = () => { lane.call?.(); if (!up) { vy = 112; sound.fx('jump') } wake() }
+  const walkTo = x => { played = true; lane.call?.(); aim = clamp(x / U - 8, 0, W - 16); nudge = 0; wake() }
+  const lift = () => { clearTimeout(press); press = 0; aim = null }
   cv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' || t < LEN || !e.isPrimary) return
     from = e.offsetX
-    press = setTimeout(() => { press = -1; if (Math.abs(from / U - 8 - px) > 14) { played = true; walkTo(from) } }, 140)
+    clearTimeout(press); press = setTimeout(() => { press = -1; walkTo(from) }, 260)
   })
   cv.addEventListener('pointermove', e => {
-    if (!press || e.pointerType === 'mouse') return
-    if (press !== -1 && Math.abs(e.offsetX - from) < 10) return
-    clearTimeout(press); press = -1; played = true; walkTo(e.offsetX)
+    if (!press || !e.isPrimary || press !== -1 && Math.abs(e.offsetX - from) < 14) return
+    clearTimeout(press); press = -1; walkTo(e.offsetX)
   })
   cv.addEventListener('pointerup', e => {
-    if (!press) return
-    const tap = press !== -1; lift()
-    if (tap) { played = true; if (Math.abs(e.offsetX / U - 8 - px) < 14 && e.offsetY > (gy - 20) * U) jump(); else walkTo(e.offsetX) }
-    else if (Math.abs(e.offsetX - from) >= 10) aim = null
-    wake()
+    if (!press || !e.isPrimary) return
+    const tap = press !== -1
+    lift()
+    if (tap) { played = true; jump() }
   })
-  cv.addEventListener('pointercancel', () => { lift(); aim = null })
+  cv.addEventListener('pointercancel', lift)
   let touched = false // 玩過小兔之後，空白鍵才拿來跳，平常留給捲動頁面
   addEventListener('keydown', e => {
     if (t < LEN || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select,.pick')) return

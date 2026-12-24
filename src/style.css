@@ -39,7 +39,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #door{position:absolute;transform:translate(-50%,-100%);z-index:3;min-height:36px;padding:2px 12px;border:0;border-radius:8px;background:#fff8e6;color:#1b2540;font:700 15px var(--head);white-space:nowrap;box-shadow:0 3px 0 #1b254055}
 #keys{position:absolute;left:max(5vw,16px);bottom:14px;z-index:2;display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:8px;background:light-dark(#ffffffd9,#141c30cc);font-size:16px}
 kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px solid currentColor;border-radius:5px;font:700 14px/1 var(--head)}kbd:nth-of-type(3){margin-left:10px}
-@media(hover:none){#keys{display:none}}#scene{touch-action:pan-y pinch-zoom}
+@media(hover:none){#keys{display:none}}#scene{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #taps{position:absolute;transform:translateY(-100%);z-index:2;margin:0;padding:3px 12px;border-radius:8px;background:#fff8e6;color:#1b2540;font:700 15px/1.7 var(--head);white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 #1b254055}
 .corner{position:fixed;right:clamp(16px,4.5vw,84px);bottom:clamp(16px,5vh,48px);z-index:5;display:flex;align-items:flex-end;gap:10px}
 .corner .music{background:var(--btn);color:var(--btnink)}
