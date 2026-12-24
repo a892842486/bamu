@@ -203,7 +203,8 @@
     const dt = clamp((now - last) / 1000, 0, .05); last = Math.max(last, now); t += dt
     if (moving()) { dir = way() || dir; px = clamp(px + dir * 72 * dt, 0, W - 16); if (!up) foot(step, step + dt * 12); step += dt * 12; nudge -= dt }
     if (aim !== null && !way() && !press) aim = null
-    if (vy || up) { up += vy * dt; vy -= GRAVITY * dt; if (up <= 0) { up = vy = 0; sound.fx('land') } }
+    // 往下掉才算落地：iPhone 起跳的第一格時間常常是 0，不能當成已經落地
+    if (vy || up) { up += vy * dt; vy -= GRAVITY * dt; if (up <= 0 && vy <= 0) { up = vy = 0; sound.fx('land') } }
     if (held.some(c => KEYS[c] === 'jump') && !up) { vy = 140; sound.fx('jump') }
     swing = clamp(swing + (open ? 1 : -1) * dt * 5)
     draw()
