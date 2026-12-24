@@ -9,7 +9,7 @@ const sound = (() => {
   const start = () => {
     if (!ctx) {
       ctx = new Ctx()
-      out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination)
+      out = ctx.createGain(); out.gain.value = .9; out.connect(ctx.destination)
       tune = ctx.createGain(); tune.gain.value = 0; tune.connect(ctx.destination)
     }
     if (ctx.state === 'suspended') ctx.resume()
@@ -61,7 +61,7 @@ const sound = (() => {
   const setMusic = on => {
     musicOn = on; label(); start(); clearInterval(timer)
     if (on) { nextBar = Math.max(nextBar, ctx.currentTime + .08); fill(); timer = setInterval(fill, 250) }
-    fade(on ? .4 : 0)
+    fade(on ? .72 : 0)
   }
 
   if (!Ctx) { fxBtn.hidden = true; musicBtns.forEach(b => { b.hidden = true }); return { fx() {} } }
