@@ -107,9 +107,9 @@
       "url": "https://github.com/a892842486/rice-notes/releases/latest",
       "open": "下載最新版",
       "github": "https://github.com/a892842486/rice-notes",
-      "video": "img/ricenotes-demo.mp4",
-      "image": "img/ricenotes-demo.webp",
-      "alt": "RiceNotes 實機錄影：便利貼與時間工具、換主題和字型、時鐘樣式、快捷鍵設定、音樂跳動"
+      "video": "img/ricenotes-tour.mp4",
+      "image": "img/ricenotes-tour.webp",
+      "alt": "RiceNotes 功能示意動畫：便利貼清單、叫出工具、九套配色、15 種時鐘、資料夾、指令面板、分區貼齊"
     },
     {
       "id": "star",
