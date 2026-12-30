@@ -92,6 +92,26 @@
   ],
   "small": [
     {
+      "id": "ricenotes",
+      "name": "RiceNotes",
+      "kind": "桌面 App",
+      "date": "2026-12-30",
+      "color": "#c46d8d",
+      "line": "把便利貼、時間工具、指令面板和剪貼簿收在一起的 Windows 桌面程式，單一執行檔。",
+      "points": [
+        "原本用 C# 寫，因為檔案和記憶體太大，改用 C++ 重寫",
+        "檔案約 140 MB 降到 13 MB，記憶體約 50 MB 降到 8 MB（字型有裁減）"
+      ],
+      "how": "與 Claude 協作，我決定功能與設計、編譯並測試",
+      "tags": ["C++20", "Win32", "Direct2D"],
+      "url": "https://github.com/a892842486/rice-notes",
+      "open": "看程式碼",
+      "github": "https://github.com/a892842486/rice-notes",
+      "video": "img/ricenotes.mp4",
+      "image": "img/ricenotes.webp",
+      "alt": "RiceNotes 功能示意動畫：叫出時間工具、清單打勾、吸附、分區貼齊、擷取文字、指令面板、切換主題"
+    },
+    {
       "id": "star",
       "name": "星星晚安",
       "kind": "小遊戲",
@@ -156,6 +176,7 @@
     { "date": "12 月 18 日", "name": "星星晚安", "text": "先用 Codex 做遊戲，再用 Claude 改版" },
     { "date": "12 月 20 日", "name": "JP Learning", "text": "Claude 搭配 GPT" },
     { "date": "12 月 21 日", "name": "Sunseed", "text": "全程用 Claude 開發" },
-    { "date": "12 月 23 日", "name": "這個網站", "text": "我出想法和試玩，Claude 寫程式", "url": "https://github.com/a892842486/bamu" }
+    { "date": "12 月 23 日", "name": "這個網站", "text": "我出想法和試玩，Claude 寫程式", "url": "https://github.com/a892842486/bamu" },
+    { "date": "12 月 30 日", "name": "RiceNotes", "text": "從 C# 改寫成 C++" }
   ]
 }

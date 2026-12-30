@@ -59,7 +59,7 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px
 .work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(22px,3.2vw,44px);align-items:start;padding:clamp(16px,2.4vw,32px);border-radius:14px;border:1px solid var(--line);background:var(--card)}
 .kind{display:flex;align-items:center;gap:10px;font-weight:700}.kind::before{content:"";width:14px;height:14px;background:var(--c)}
 .js .stage{gap:0}.js .work{scroll-margin-top:270px}.js .work:not(.on){display:none}.js .work.on{animation:show .3s}@keyframes show{from{opacity:0}}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:20px 16px;margin:6px 0 30px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:20px 16px;margin:6px 0 30px}
 .tab{position:relative;display:grid;gap:2px;align-content:start;padding:0;border:0;background:none;text-align:left;line-height:1.4}
 .thumb{position:relative;display:block;margin-bottom:8px;padding:6px;border-radius:10px;background:var(--field);transition:transform .2s}
 .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:7px}
@@ -87,7 +87,7 @@ kbd{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px
 .home .top,.home .hero .wrap,.home #works,.home .band>.wrap,.home .about,.home footer .wrap{position:relative;left:calc(var(--gut)/-2);width:min(1200px,100% - 10vw - var(--gut))}
 .home .letter{margin-right:16px}#totop svg{width:54px;height:auto}.home .tools{right:max(12vw,150px)}.home .corner{right:calc(var(--lane,84px) - 27px)}.home #totop .peek{display:none}}
 .band{background:var(--field)}.band>.wrap{padding-block:clamp(44px,6vw,80px)}
-.path{list-style:none;margin:36px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}
+.path{list-style:none;margin:36px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
 .path li{position:relative;padding:28px 14px 22px 0;display:grid;gap:4px;align-content:start}
 .path li::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--line)}
 .path li::after{content:"";position:absolute;top:0;left:0;width:14px;height:14px;background:var(--ink)}
