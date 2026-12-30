@@ -107,9 +107,9 @@
       "url": "https://github.com/a892842486/rice-notes/releases/latest",
       "open": "下載最新版",
       "github": "https://github.com/a892842486/rice-notes",
-      "video": "img/ricenotes.mp4",
-      "image": "img/ricenotes.webp",
-      "alt": "RiceNotes 功能示意動畫：兔兔村內容的便利貼、叫出時間工具和音樂跳動、吸附、時鐘樣式、指令面板、切換主題"
+      "video": "img/ricenotes-demo.mp4",
+      "image": "img/ricenotes-demo.webp",
+      "alt": "RiceNotes 實機錄影：便利貼與時間工具、換主題和字型、時鐘樣式、快捷鍵設定、音樂跳動"
     },
     {
       "id": "star",
