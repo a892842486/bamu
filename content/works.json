@@ -97,19 +97,19 @@
       "kind": "桌面 App",
       "date": "2026-12-30",
       "color": "#c46d8d",
-      "line": "把便利貼、時間工具、指令面板和剪貼簿收在一起的 Windows 桌面程式，單一執行檔。",
+      "line": "把便利貼、時間工具、指令面板和剪貼簿收在一起的 Windows 桌面程式。免安裝，隨開即用。",
       "points": [
         "原本用 C# 寫，因為檔案和記憶體太大，改用 C++ 重寫",
-        "檔案約 140 MB 降到 13 MB，記憶體約 50 MB 降到 8 MB（字型有裁減）"
+        "檔案約 140 MB 降到 13 MB，記憶體約 50 MB 降到 20 MB（字型有裁減）"
       ],
       "how": "與 Claude 協作，我決定功能與設計、編譯並測試",
       "tags": ["C++20", "Win32", "Direct2D"],
-      "url": "https://github.com/a892842486/rice-notes",
-      "open": "看程式碼",
+      "url": "https://github.com/a892842486/rice-notes/releases/latest",
+      "open": "下載最新版",
       "github": "https://github.com/a892842486/rice-notes",
       "video": "img/ricenotes.mp4",
       "image": "img/ricenotes.webp",
-      "alt": "RiceNotes 功能示意動畫：叫出時間工具、清單打勾、吸附、分區貼齊、擷取文字、指令面板、切換主題"
+      "alt": "RiceNotes 功能示意動畫：兔兔村內容的便利貼、叫出時間工具和音樂跳動、吸附、時鐘樣式、指令面板、切換主題"
     },
     {
       "id": "star",
